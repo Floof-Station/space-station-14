@@ -1,8 +1,8 @@
 using Content.Shared.DoAfter;
-using Content.Shared.TapeRecorder.Components;
+using Content.Shared._Starlight.TapeRecorder.Components;
 using Robust.Shared.Serialization;
 
-namespace Content.Shared.TapeRecorder.Events;
+namespace Content.Shared._Starlight.TapeRecorder.Events;
 
 [Serializable, NetSerializable]
 public sealed partial class TapeCassetteRepairDoAfterEvent : SimpleDoAfterEvent;

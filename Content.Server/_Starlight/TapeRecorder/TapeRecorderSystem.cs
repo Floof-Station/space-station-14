@@ -5,15 +5,15 @@ using Content.Server.Speech.Components;
 using Content.Shared.Chat;
 using Content.Shared.Paper;
 using Content.Shared.Speech;
-using Content.Shared.TapeRecorder;
-using Content.Shared.TapeRecorder.Components;
-using Content.Shared.TapeRecorder.Events;
+using Content.Shared._Starlight.TapeRecorder;
+using Content.Shared._Starlight.TapeRecorder.Components;
+using Content.Shared._Starlight.TapeRecorder.Events;
 using Robust.Server.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using System.Text;
 
-namespace Content.Server.TapeRecorder;
+namespace Content.Server._Starlight.TapeRecorder;
 
 public sealed class TapeRecorderSystem : SharedTapeRecorderSystem
 {
@@ -21,6 +21,7 @@ public sealed class TapeRecorderSystem : SharedTapeRecorderSystem
     [Dependency] private readonly HandsSystem _hands = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly PaperSystem _paper = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
 
     public override void Initialize()
     {
@@ -86,7 +87,7 @@ public sealed class TapeRecorderSystem : SharedTapeRecorderSystem
     {
         var (uid, comp) = ent;
 
-        if (comp.CooldownEndTime > Timing.CurTime)
+        if (comp.CooldownEndTime > _timing.CurTime)
             return;
 
         if (!TryGetTapeCassette(ent, out var cassette))
@@ -127,6 +128,6 @@ public sealed class TapeRecorderSystem : SharedTapeRecorderSystem
 
         _paper.SetContent((paper, paperComp), text.ToString());
 
-        comp.CooldownEndTime = Timing.CurTime + comp.PrintCooldown;
+        comp.CooldownEndTime = _timing.CurTime + comp.PrintCooldown;
     }
 }

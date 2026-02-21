@@ -1,7 +1,8 @@
+using Content.Shared._Starlight.TapeRecorder;
 using Content.Shared.Whitelist;
 using Robust.Shared.GameStates;
 
-namespace Content.Shared.TapeRecorder.Components;
+namespace Content.Shared._Starlight.TapeRecorder.Components;
 
 // TODO: add things client needs for ui to networked state
 [RegisterComponent, NetworkedComponent, Access(typeof(SharedTapeRecorderSystem))]

@@ -1,9 +1,9 @@
-using Content.Shared.TapeRecorder.Components;
-using Content.Shared.TapeRecorder.Events;
+using Content.Shared._Starlight.TapeRecorder.Components;
+using Content.Shared._Starlight.TapeRecorder.Events;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
-namespace Content.Client.TapeRecorder.Ui;
+namespace Content.Client._Starlight.TapeRecorder.Ui;
 
 public sealed class TapeRecorderBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {

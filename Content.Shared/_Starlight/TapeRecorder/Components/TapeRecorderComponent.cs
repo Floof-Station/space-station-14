@@ -1,3 +1,4 @@
+using Content.Shared._Starlight.TapeRecorder;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -5,7 +6,7 @@ using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 using Robust.Shared.Utility;
 
-namespace Content.Shared.TapeRecorder.Components;
+namespace Content.Shared._Starlight.TapeRecorder.Components;
 
 [RegisterComponent, NetworkedComponent, Access(typeof(SharedTapeRecorderSystem))]
 [AutoGenerateComponentState, AutoGenerateComponentPause]
@@ -58,7 +59,7 @@ public sealed partial class TapeRecorderComponent : Component
     /// What sound is used when play mode is activated
     /// </summary>
     [DataField]
-    public SoundSpecifier PlaySound = new SoundPathSpecifier("/Audio/Items/Taperecorder/taperecorder_play.ogg")
+    public SoundSpecifier PlaySound = new SoundPathSpecifier("/Audio/_Starlight/Items/Taperecorder/taperecorder_play.ogg")
     {
         Params = AudioParams.Default.WithVolume(-2f).WithMaxDistance(3f)
     };
@@ -67,7 +68,7 @@ public sealed partial class TapeRecorderComponent : Component
     /// What sound is used when stop mode is activated
     /// </summary>
     [DataField]
-    public SoundSpecifier StopSound = new SoundPathSpecifier("/Audio/Items/Taperecorder/taperecorder_stop.ogg")
+    public SoundSpecifier StopSound = new SoundPathSpecifier("/Audio/_Starlight/Items/Taperecorder/taperecorder_stop.ogg")
     {
         Params = AudioParams.Default.WithVolume(-2f).WithMaxDistance(3f)
     };
@@ -76,10 +77,7 @@ public sealed partial class TapeRecorderComponent : Component
     /// What sound is used when rewind mode is activated
     /// </summary>
     [DataField]
-    public SoundSpecifier RewindSound = new SoundPathSpecifier("/Audio/Items/Taperecorder/taperecorder_rewind.ogg")
-    {
-        Params = AudioParams.Default.WithVolume(-2f).WithMaxDistance(3f)
-    };
+    public SoundSpecifier? RewindSound = null; // Needs Rewind sound.
 
     //Locale references
     [DataField]
