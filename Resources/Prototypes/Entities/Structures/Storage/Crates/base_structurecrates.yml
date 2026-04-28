@@ -82,6 +82,9 @@
     node: crategenericsteel
     containers:
     - entity_storage
+  - type: ParcelWrapOverride # imp
+    parcelPrototype: WrappedParcelCrate
+    wrapDelay: 2.0
 
 - type: entity
   parent: CrateGeneric

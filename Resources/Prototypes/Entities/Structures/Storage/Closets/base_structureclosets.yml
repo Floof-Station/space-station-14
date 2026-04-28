@@ -83,6 +83,9 @@
     stateDoorClosed: generic_door
   - type: StaticPrice
     price: 75
+  - type: ParcelWrapOverride # imp
+    parcelPrototype: WrappedParcelLocker
+    wrapDelay: 2.0
 
 # steel closet base (that can be constructed/deconstructed)
 - type: entity
