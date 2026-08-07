@@ -252,7 +252,7 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnReceiveRadio(Entity<RadioSpeakerComponent> ent, ref RadioReceiveEvent args)
     {
-        if (ent.Owner == args.RadioSource)
+        if (ent.Owner == args.RadioSource || ent.Comp.PowerRequired && !_power.IsPowered(ent.Owner)) // Goobstation - Radio Host - Powered required
             return;
 
         var nameEv = new TransformSpeakerNameEvent(args.MessageSource, Name(args.MessageSource));
@@ -269,7 +269,7 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
             InGameICChatType.Whisper,
             ChatTransmitRange.GhostRangeLimit,
             nameOverride: name,
-            checkRadioPrefix: false,
+            checkRadioPrefix: ent.Comp.ParseRadioPrefix, // Starlight - Radio Host, change LouderSpeech to ParseRadioPrefix
             languageOverride: args.Language);
     }
 

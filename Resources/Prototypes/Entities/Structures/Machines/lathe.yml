@@ -145,6 +145,7 @@
     # Floofstation section
     - CollarsAutolatheFloofstation
     # Floofstation section end
+    - ServiceBoardsStaticGoob # Goobstation - Radio Host boards
     # Starlight Start
     - CassetteTape
     - TapeRecorder
@@ -280,6 +281,7 @@
     - CameraBoards
     - MechBoards
     - ShuttleBoards
+    - ServiceBoardsGoob # Goobstation - Radio Host boards
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - SecurityBoards
