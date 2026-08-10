@@ -10,6 +10,8 @@ using Content.Shared.Speech;
 using Content.Shared.Speech.Components;
 
 using Robust.Shared.Prototypes;
+using Content.Shared._Goobstation.StationRadio.Components; // Starlight  - Examine the station radio server to see if microphone is active.
+using Content.Shared.Examine; // Starlight  - Examine the station radio server to see if microphone is active.
 
 namespace Content.Shared.Radio.EntitySystems;
 
@@ -252,7 +254,7 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnReceiveRadio(Entity<RadioSpeakerComponent> ent, ref RadioReceiveEvent args)
     {
-        if (ent.Owner == args.RadioSource || ent.Comp.PowerRequired && !_power.IsPowered(ent.Owner)) // Goobstation - Radio Host - Powered required
+        if (ent.Owner == args.RadioSource || !_power.IsPowered(ent.Owner)) // Goobstation - Radio Host
             return;
 
         var nameEv = new TransformSpeakerNameEvent(args.MessageSource, Name(args.MessageSource));
@@ -262,14 +264,24 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
             ("speaker", Name(ent.Owner)),
             ("originalName", nameEv.VoiceName));
         // log to chat so people can identity the speaker/source, but avoid clogging ghost chat if there are many radios
+        // Starlight - Start - Radio Host
+        var chatType = InGameICChatType.Whisper; // Default, messages from radios are sent as whispers.
+        var transmitRange = ChatTransmitRange.GhostRangeLimit; // Default, all ghosts can hear whispers from radios.
+        if (TryComp<StationRadioReceiverComponent>(ent.Owner, out var receiverComp))
+        {
+            transmitRange = ChatTransmitRange.HideChat; // Message hidden from chat if from a Station Radio.
+            chatType = receiverComp.LowVolume ? InGameICChatType.Whisper : InGameICChatType.Speak; // Radios will talk loudly if at full volume.
+        }
+        // Starlight - End
+
         var message = args.OriginalChatMsg.Message; // Starlight-edit: The chat system will handle the rest and re-obfuscate if needed.
         // log to chat so people can identity the speaker/source, but avoid clogging ghost chat if there are many radios
         _chat.TrySendInGameICMessage(ent.Owner,
             message,
-            InGameICChatType.Whisper,
-            ChatTransmitRange.GhostRangeLimit,
+            chatType, // Starlight - Radio Host (InGameICChatType.Whisper -> chatType)
+            transmitRange, // Starlight - Radio Host (ChatTransmitRange.GhostRangeLimit -> transmitRange)
             nameOverride: name,
-            checkRadioPrefix: ent.Comp.ParseRadioPrefix, // Starlight - Radio Host, change LouderSpeech to ParseRadioPrefix
+            checkRadioPrefix: false,
             languageOverride: args.Language);
     }
 
@@ -358,5 +370,28 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
 
         Dirty(ent);
     }
+    // Starlight - Start
+    #region Starlight
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<StationRadioServerComponent, ExaminedEvent>(OnExamined);
+    }
+
+    /// <summary>
+    /// Examining a Radio Station Server will now tell you if it is recording or not.
+    /// </summary>
+    private void OnExamined(EntityUid uid, StationRadioServerComponent comp, ref ExaminedEvent args)
+    {
+        if (!TryComp<RadioMicrophoneComponent>(uid, out var mic))
+            return;
+
+        args.PushMarkup(Loc.GetString(mic.Enabled
+            ? "station-radio-server-examine-not-recording"
+            : "station-radio-server-examine-recording"));
+    }
+    #endregion
+    // Starlight - End
 }
 
