@@ -31,7 +31,10 @@ public sealed partial class SSDIndicatorSystem : EntitySystem
             !HasComp<ActiveNPCComponent>(uid) &&
             HasComp<MindExaminableComponent>(uid))
         {
-            args.StatusIcons.Add(ProtoMan.Index(component.Icon));
+            // Persistence: Support for SSD command
+            args.StatusIcons.Add(component.ManualSSD
+                ? ProtoMan.Index(component.ManualIcon)
+                : ProtoMan.Index(component.Icon));
         }
     }
 }
