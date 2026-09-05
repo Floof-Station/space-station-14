@@ -124,7 +124,11 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
             var state = Loc.GetString(ent.Comp.Enabled
                 ? "handheld-radio-component-on-state"
                 : "handheld-radio-component-off-state");
-            var message = Loc.GetString("handheld-radio-component-on-use", ("radioState", state));
+            // Starlight Start
+            var message = HasComp<StationRadioServerComponent>(ent)
+                ? Loc.GetString("station-radio-server-microphone-on-use", ("radioState", state))
+                : Loc.GetString("handheld-radio-component-on-use", ("radioState", state));
+            // Starlight End
             _popup.PopupEntity(message, user.Value, user.Value);
         }
 
