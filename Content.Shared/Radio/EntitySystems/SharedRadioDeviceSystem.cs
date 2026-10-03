@@ -10,7 +10,7 @@ using Content.Shared.Speech;
 using Content.Shared.Speech.Components;
 
 using Robust.Shared.Prototypes;
-using Content.Shared._Goobstation.StationRadio.Components; // Starlight  - Examine the station radio server to see if microphone is active.
+using Content.Shared._Starlight.StationRadio.Components; // Starlight  - Examine the station radio server to see if microphone is active.
 using Content.Shared.Examine; // Starlight  - Examine the station radio server to see if microphone is active.
 
 namespace Content.Shared.Radio.EntitySystems;
@@ -274,7 +274,7 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
         if (TryComp<StationRadioReceiverComponent>(ent.Owner, out var receiverComp))
         {
             transmitRange = ChatTransmitRange.HideChat; // Message hidden from chat if from a Station Radio.
-            chatType = receiverComp.LowVolume ? InGameICChatType.Whisper : InGameICChatType.Speak; // Radios will talk loudly if at full volume.
+            chatType = !receiverComp.BoostVolume ? InGameICChatType.Whisper : InGameICChatType.Speak; // Radios will talk loudly if at full volume.
         }
         // Starlight - End
 
