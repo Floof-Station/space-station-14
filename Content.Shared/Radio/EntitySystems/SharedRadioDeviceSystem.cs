@@ -11,7 +11,8 @@ using Content.Shared.Speech.Components;
 
 using Robust.Shared.Prototypes;
 using Content.Shared._Starlight.StationRadio.Components; // Starlight  - Examine the station radio server to see if microphone is active.
-using Content.Shared.Examine; // Starlight  - Examine the station radio server to see if microphone is active.
+using Content.Shared._Starlight.StationRadio.Systems; // Starlight - Radio Host
+using Robust.Shared.Random; // Starlight - Radio Host
 
 namespace Content.Shared.Radio.EntitySystems;
 
@@ -26,6 +27,7 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
     [Dependency] private SharedRadioSystem _radio = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private IRobustRandom _random = default!; // Starlight - Radio Host
 
     // Used to prevent a shitter from using a bunch of radios to spam chat.
     private readonly HashSet<(string, EntityUid, RadioChannelPrototype)> _recentlySent = [];
@@ -279,6 +281,8 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
         // Starlight - End
 
         var message = args.OriginalChatMsg.Message; // Starlight-edit: The chat system will handle the rest and re-obfuscate if needed.
+        if (receiverComp != null) // Starlight - Radio Host
+            message = SharedStationRadioReceiverSystem.Garble(message, receiverComp.Interference, _random); // Starlight - Radio Host
         // log to chat so people can identity the speaker/source, but avoid clogging ghost chat if there are many radios
         _chat.TrySendInGameICMessage(ent.Owner,
             message,
