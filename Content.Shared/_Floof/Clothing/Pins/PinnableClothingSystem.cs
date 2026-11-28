@@ -1,5 +1,6 @@
 using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Inventory.Events;
 using Content.Shared.Item;
 using Content.Shared.Verbs;
 using Robust.Shared.Containers;
@@ -11,6 +12,7 @@ public sealed partial class PinnableClothingSystem : EntitySystem
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedItemSystem _item = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     [SubscribeLocalEvent]
     private void OnInit(Entity<PinnableClothingComponent> ent, ref ComponentInit args)
@@ -53,6 +55,17 @@ public sealed partial class PinnableClothingSystem : EntitySystem
                     _hands.PickupOrDrop(user, pin);
             },
         });
+    }
+
+    [SubscribeLocalEvent]
+    private void OnUnequipped(Entity<PinnableClothingComponent> ent, ref GotUnequippedEvent args)
+    {
+        if (ent.Comp.Slot.ContainedEntity is not { } pin
+            || TerminatingOrDeleted(ent) || TerminatingOrDeleted(args.EquipTarget))
+            return;
+
+        if (_container.Remove(pin, ent.Comp.Slot))
+            _transform.DropNextTo(pin, args.EquipTarget);
     }
 
     [SubscribeLocalEvent]
