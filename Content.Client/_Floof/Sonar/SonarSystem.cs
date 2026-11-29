@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Shared._Floof.MapLayer;
+using Content.Shared._Floof.MapLayer.Transit;
 using Content.Client._Floof.MapLayer;
 using Content.Shared._Floof.Sonar;
 using Robust.Shared.Map.Components;
@@ -23,6 +24,7 @@ public sealed partial class SonarSystem : SharedSonarSystem
     private List<Entity<MapGridComponent>> _grids = new();
     private readonly List<(EntityUid Map, float Gap)> _gaps = new();
     private readonly List<SonarTarget> _found = new();
+    private readonly List<(EntityUid Map, float Z)> _floorLayers = new();
 
     public override void FrameUpdate(float frameTime)
     {
@@ -81,6 +83,25 @@ public sealed partial class SonarSystem : SharedSonarSystem
             return 1f;
 
         return 1f / MapLayerSystem.GetZoom(ownZ - blipZ);
+    }
+
+    public EntityUid GetFloor(EntityUid own, out float? z)
+    {
+        z = GetZ(own);
+        if (!_layers.TryGetStack(own, out var stack))
+            return own;
+
+        _layers.GetLayers(stack, _floorLayers);
+        foreach (var (map, layerZ) in _floorLayers)
+        {
+            if (!HasComp<MapLayerSeabedComponent>(map))
+                continue;
+
+            z = layerZ;
+            return map;
+        }
+
+        return own;
     }
 
     private float? GetZ(EntityUid map)

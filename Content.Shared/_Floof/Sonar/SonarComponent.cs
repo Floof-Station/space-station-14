@@ -20,6 +20,12 @@ public sealed partial class SonarComponent : Component
 
     [DataField, AutoNetworkedField]
     public Color Color = Color.FromHex("#9fe8c8");
+
+    [DataField, AutoNetworkedField]
+    public float ContourInterval = 25f;
+
+    [DataField, AutoNetworkedField]
+    public int ContourMajor = 2;
 }
 
 [Serializable, NetSerializable]

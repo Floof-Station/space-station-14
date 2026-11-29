@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._Floof.Ocean.Depth;
 using Content.Client.Shuttles.UI;
 using Content.Shared._Floof.Sonar;
 using Content.Shared.Shuttles.BUIStates;
@@ -21,6 +22,15 @@ public sealed partial class SonarControl : BaseShuttleControl
     private readonly SonarSystem _sonar;
     private readonly SharedShuttleSystem _shuttles;
     private readonly SharedTransformSystem _transform;
+    private readonly DepthSystem _depth;
+
+    private const float ContourCell = 8f;
+    private const float ContourAlpha = 0.06f;
+    private const float ContourMajorAlpha = 0.15f;
+
+    private readonly SonarContours _contours = new();
+    private readonly Func<Vector2, float?> _sampleFloor;
+    private EntityUid _floor;
 
     private EntityCoordinates? _coordinates;
 
@@ -38,6 +48,8 @@ public sealed partial class SonarControl : BaseShuttleControl
         _sonar = EntManager.System<SonarSystem>();
         _shuttles = EntManager.System<SharedShuttleSystem>();
         _transform = EntManager.System<SharedTransformSystem>();
+        _depth = EntManager.System<DepthSystem>();
+        _sampleFloor = position => _depth.GetDepth(_floor, position);
     }
 
     public void SetMatrix(EntityCoordinates? coordinates, Angle? angle)
@@ -178,6 +190,8 @@ public sealed partial class SonarControl : BaseShuttleControl
             return;
 
         var bounds = new Box2(Vector2.Zero, PixelSize);
+        DrawContours(handle, worldToView, bounds, sonar, center, ownMap);
+
         var now = Timing.CurTime;
         var dot = MathF.Max(MinimapScale * 0.4f, 1.5f);
         foreach (var blip in view.Blips)
@@ -197,6 +211,39 @@ public sealed partial class SonarControl : BaseShuttleControl
 
         if (view.Ping is { } ping)
             DrawRing(handle, worldToView, bounds, sonar, ping, now);
+    }
+
+    private void DrawContours(DrawingHandleScreen handle,
+        Matrix3x2 worldToView,
+        Box2 bounds,
+        SonarComponent sonar,
+        Vector2 center,
+        EntityUid ownMap)
+    {
+        if (MinimapScale <= 0f)
+            return;
+
+        var floor = _sonar.GetFloor(ownMap, out var floorZ);
+        if (floor != _floor)
+        {
+            _floor = floor;
+            _contours.Invalidate();
+        }
+
+        var parallax = _sonar.GetParallax(floorZ, ownMap);
+        var reach = MidPointVector.Length() / MinimapScale / parallax;
+        var area = Box2.CenteredAround(center, new Vector2(reach * 2f));
+        _contours.Update(area, ContourCell, sonar.ContourInterval, sonar.ContourMajor, _sampleFloor);
+
+        var minor = sonar.Color.WithAlpha(ContourAlpha);
+        var major = sonar.Color.WithAlpha(ContourMajorAlpha);
+        foreach (var segment in _contours.Segments)
+        {
+            var a = Vector2.Transform(center + (segment.A - center) * parallax, worldToView);
+            var b = Vector2.Transform(center + (segment.B - center) * parallax, worldToView);
+            if (bounds.Contains(a) && bounds.Contains(b))
+                handle.DrawLine(a, b, segment.Major ? major : minor);
+        }
     }
 
     private void DrawRing(DrawingHandleScreen handle,

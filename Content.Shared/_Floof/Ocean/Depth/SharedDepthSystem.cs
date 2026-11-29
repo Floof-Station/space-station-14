@@ -1,7 +1,6 @@
 using System.Numerics;
 using Content.Shared._Floof.MapLayer;
 using Content.Shared._Floof.Ocean.Terrain;
-using Content.Shared.GameTicking;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
@@ -60,12 +59,6 @@ public abstract partial class SharedDepthSystem : EntitySystem
     {
         if (args.WasModified<SeafloorTerrainPrototype>())
             ClearTerrains();
-    }
-
-    [SubscribeLocalEvent]
-    private void OnRoundRestart(RoundRestartCleanupEvent args)
-    {
-        ClearTerrains();
     }
 
     public float? GetDepth(MapCoordinates coords)
