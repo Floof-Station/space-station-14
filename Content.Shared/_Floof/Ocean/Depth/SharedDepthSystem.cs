@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Shared._Floof.MapLayer;
 using Content.Shared._Floof.Ocean.Terrain;
+using Content.Shared.GameTicking;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
@@ -29,13 +30,13 @@ public abstract partial class SharedDepthSystem : EntitySystem
             return transition.StartDepth + (transition.EndDepth - transition.StartDepth) * t;
         }
 
-        if (!_depthQuery.TryComp(map, out var depth))
+        if (!_depthQuery.TryComp(map, out var depthComp))
             return null;
 
         if (!_variationQuery.TryComp(map, out var variation))
-            return depth.Depth;
+            return depthComp.Depth;
 
-        return depth.Depth + GetTerrain(variation).GetOffset(position);
+        return depthComp.Depth + GetTerrain(variation).GetOffset(position);
     }
 
     private SeafloorTerrain GetTerrain(DepthVariationComponent variation)
@@ -49,11 +50,22 @@ public abstract partial class SharedDepthSystem : EntitySystem
         return terrain;
     }
 
+    protected void ClearTerrains()
+    {
+        _terrains.Clear();
+    }
+
     [SubscribeLocalEvent]
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
         if (args.WasModified<SeafloorTerrainPrototype>())
-            _terrains.Clear();
+            ClearTerrains();
+    }
+
+    [SubscribeLocalEvent]
+    private void OnRoundRestart(RoundRestartCleanupEvent args)
+    {
+        ClearTerrains();
     }
 
     public float? GetDepth(MapCoordinates coords)
