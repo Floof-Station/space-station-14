@@ -16,4 +16,22 @@ public sealed partial class SeafloorStencilPrototype : IPrototype
 
     [DataField(required: true)]
     public string Data = string.Empty;
+
+    private SeafloorStencil? _decoded;
+    private bool _decodeTried;
+
+    public SeafloorStencil? Decoded
+    {
+        get
+        {
+            if (_decodeTried)
+                return _decoded;
+
+            _decodeTried = true;
+            if (!SeafloorStencil.TryDecode(this, out _decoded, out var error))
+                Logger.GetSawmill("seafloor").Error($"Stencil {ID} can't be decoded: {error}");
+
+            return _decoded;
+        }
+    }
 }
