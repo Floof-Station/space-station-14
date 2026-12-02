@@ -2,6 +2,8 @@ using System.Numerics;
 using Content.Server._Floof.Ocean.Depth;
 using Content.Shared._Floof.Ocean.Depth;
 using Content.Shared._Floof.Ocean.Terrain;
+using Content.Shared.Maps;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._Floof.Ocean.Terrain;
@@ -10,8 +12,12 @@ public sealed partial class SeafloorPoiSystem : EntitySystem
 {
     [Dependency] private DepthSystem _depth = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private const int Attempts = 100;
+
+    private static readonly ProtoId<ContentTileDefinition> Plating = "Plating";
 
     [SubscribeLocalEvent]
     private void OnMapInit(Entity<DepthVariationComponent> ent, ref MapInitEvent args)
@@ -34,11 +40,19 @@ public sealed partial class SeafloorPoiSystem : EntitySystem
 
                 placed.Add((position, entry.Clearance));
                 _depth.AddSurface(ent, entry.Surface.Place(position, ctx, random));
+                SpawnPlaceholder(ent, position);
             }
 
             if (done < count)
                 Log.Warning($"Terrain {terrain.ID}: POI {i} ({entry.Surface.GetType().Name}) placed {done} of {count}");
         }
+    }
+
+    private void SpawnPlaceholder(EntityUid map, Vector2 position)
+    {
+        var grid = _map.CreateGridEntity(map);
+        _map.SetTile(grid, Vector2i.Zero, new Tile(_proto.Index(Plating).TileId));
+        _transform.SetWorldPosition(grid, position - new Vector2(0.5f));
     }
 
     private static bool TryFindSpot(SeafloorPoiEntry entry,
