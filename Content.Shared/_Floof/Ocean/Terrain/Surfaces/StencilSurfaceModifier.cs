@@ -13,6 +13,15 @@ public sealed partial class StencilSurfaceModifier : SurfaceModifier
     [ViewVariables]
     public Vector2 Size { get; private set; }
 
+    public StencilSurfaceModifier()
+    {
+    }
+
+    public StencilSurfaceModifier(ProtoId<SeafloorStencilPrototype> stencil)
+    {
+        Stencil = stencil;
+    }
+
     public override SurfaceModifier Place(Vector2 position, SurfaceContext ctx, System.Random random)
     {
         var size = Vector2.Zero;
