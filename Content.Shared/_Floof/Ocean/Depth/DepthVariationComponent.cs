@@ -13,4 +13,7 @@ public sealed partial class DepthVariationComponent : Component
 
     [DataField(required: true), AutoNetworkedField]
     public ProtoId<SeafloorTerrainPrototype> Terrain;
+
+    [ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
+    public List<SurfaceRecord> Surfaces = new();
 }
