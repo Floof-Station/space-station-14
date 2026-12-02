@@ -17,6 +17,7 @@ public abstract partial class SharedDepthSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
 
     [Dependency] private EntityQuery<DepthComponent> _depthQuery;
+    [Dependency] private EntityQuery<DepthLinkComponent> _linkQuery;
     [Dependency] private EntityQuery<DepthTransitionComponent> _transitionQuery;
     [Dependency] private EntityQuery<DepthVariationComponent> _variationQuery;
 
@@ -29,6 +30,9 @@ public abstract partial class SharedDepthSystem : EntitySystem
             var t = _layers.TryGetTransitionProgress(map, out var progress) ? progress : 1f;
             return transition.StartDepth + (transition.EndDepth - transition.StartDepth) * t;
         }
+
+        if (_linkQuery.TryComp(map, out var link))
+            return link.Layer is { } target ? GetDepth(target, position) + link.Offset : null;
 
         if (!_depthQuery.TryComp(map, out var depthComp))
             return null;
@@ -49,6 +53,9 @@ public abstract partial class SharedDepthSystem : EntitySystem
 
     public float? GetSeabedDepth(EntityUid map, Vector2 position)
     {
+        if (!_transitionQuery.HasComp(map) && _linkQuery.TryComp(map, out var link))
+            return link.Layer is { } target ? GetSeabedDepth(target, position) + link.Offset : null;
+
         if (GetDepth(map, position) is not { } depth)
             return null;
 
@@ -131,6 +138,12 @@ public abstract partial class SharedDepthSystem : EntitySystem
         var comp = EnsureComp<DepthComponent>(map);
         comp.Depth = depth;
         Dirty(map, comp);
+    }
+
+    protected void SetLinkLayer(Entity<DepthLinkComponent> ent, EntityUid? layer)
+    {
+        ent.Comp.Layer = layer;
+        Dirty(ent);
     }
 
     protected void SetSeed(Entity<DepthVariationComponent> ent, int seed)
