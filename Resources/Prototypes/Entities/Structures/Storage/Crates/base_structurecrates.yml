@@ -85,6 +85,8 @@
   - type: ParcelWrapOverride # imp
     parcelPrototype: WrappedParcelCrate
     wrapDelay: 2.0
+    wrapTypes: # imp addition
+      WrappedGift: WrappedGiftCrate
 
 - type: entity
   parent: CrateGeneric
