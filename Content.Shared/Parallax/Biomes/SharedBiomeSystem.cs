@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
+using Content.Shared._Floof.Ocean.Terrain; // Floof - BiomeCliffs
 using Content.Shared.Maps;
 using Content.Shared.Parallax.Biomes.Layers;
 using Robust.Shared.Map;
@@ -15,6 +16,7 @@ public abstract partial class SharedBiomeSystem : EntitySystem
     [Dependency] protected ITileDefinitionManager TileDefManager = default!;
     [Dependency] private TileSystem _tile = default!;
     [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private BiomeCliffSystem _biomeCliffs = default!; // Floof - BiomeCliffs
 
     protected const byte ChunkSize = 8;
 
@@ -250,6 +252,20 @@ public abstract partial class SharedBiomeSystem : EntitySystem
 
                 continue;
             }
+
+            // Floof Section - BiomeCliffs
+            if (layer is BiomeCliffLayer cliffLayer)
+            {
+                if (grid is { } cliffGrid
+                    && cliffLayer.GetEntity(_biomeCliffs.GetCliff(cliffGrid.Owner, indices, cliffLayer.CliffHeight, out _)) is { } cliff)
+                {
+                    entity = cliff.Id;
+                    return true;
+                }
+
+                continue;
+            }
+            // Floof Section End
 
             // Decals might block entity so need to check if there's one in front of us.
             if (layer is not BiomeEntityLayer biomeLayer)
