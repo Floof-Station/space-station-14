@@ -52,7 +52,6 @@
         mask:
         - MachineMask
         layer:
-        - Mobs
         - BulletImpassable
   - type: SpeedModifierContacts
     walkSpeedModifier: 0.8

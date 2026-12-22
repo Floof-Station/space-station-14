@@ -21,10 +21,9 @@
         - MobMask
         restitution: 0.3
         friction: 0.2
-  - type: TriggerOnCollide
-    fixtureID: fix1
-    ignoreOtherNonHard: false
+  - type: TriggerOnThrowDoHit
   - type: EmitSoundOnTrigger
+    positional: true
     sound:
       collection: FootstepSnow
   - type: DeleteOnTrigger
