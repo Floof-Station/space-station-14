@@ -28,5 +28,5 @@ public sealed partial class ParcelWrapOverrideComponent : Component
     /// the EntityPrototype of what you want to use as the ParcelPrototype for that specific type of wrap.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public Dictionary<EntProtoId, EntProtoId> WrapTypes = new();
+    public Dictionary<EntProtoId<WrappedParcelComponent>, EntProtoId<WrappedParcelComponent>> WrapTypes = new();
 }
