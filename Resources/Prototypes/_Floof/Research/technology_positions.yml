@@ -241,7 +241,7 @@
 - type: technologyPosition
   id: SalvageWeapons
   technology: SalvageWeapons
-  position: 1,0
+  position: 2,0
 
 - type: technologyPosition
   id: DraconicMunitions
@@ -274,7 +274,7 @@
 - type: technologyPosition
   id: ExplosiveTechnology
   technology: ExplosiveTechnology
-  position: 2,-1
+  position: 3,-1
   prerequisites:
   - SalvageWeapons
 
@@ -309,7 +309,7 @@
 - type: technologyPosition
   id: KineticModifications
   technology: KineticModifications
-  position: 1,-2
+  position: 2,-2
   prerequisites:
   - SalvageWeapons
 
