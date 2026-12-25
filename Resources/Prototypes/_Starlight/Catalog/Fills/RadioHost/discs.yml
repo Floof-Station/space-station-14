@@ -210,7 +210,7 @@
   table: !type:GroupSelector
     children:
     - id: VinylButtris
-    - id: VinylWeAreNumberTwo
+    # - id: VinylWeAreNumberTwo # Floof - copyright, We Are Number One is a copyrighted song
     - id: VinylUguu
     - id: VinylPoo
     - id: VinylDiscoPoo

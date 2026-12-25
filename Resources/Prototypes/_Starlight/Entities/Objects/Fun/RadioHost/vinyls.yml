@@ -1249,22 +1249,23 @@
     song:
       path: /Audio/_Starlight/RadioStation/Vinyls/music/goonstation/Fart/buttris.ogg
 
-- type: entity
-  parent: BaseVinylSlippery
-  id: VinylWeAreNumberTwo
-  name: "vinyl: We Are Number Two"
-  description: "A recognisable song from a famous TV show, remixed by the clown. By: Goonstation"
-  components:
-  - type: Sprite
-    state: default
-    layers:
-    - state: default
-    - state: label
-      color: brown
-  - type: Vinyl
-    labelColor: brown
-    song:
-      path: /Audio/_Starlight/RadioStation/Vinyls/music/goonstation/Fart/we_are_number_two.ogg
+# Floof - copyright, We Are Number One is a copyrighted song
+# - type: entity
+#   parent: BaseVinylSlippery
+#   id: VinylWeAreNumberTwo
+#   name: "vinyl: We Are Number Two"
+#   description: "A recognisable song from a famous TV show, remixed by the clown. By: Goonstation"
+#   components:
+#   - type: Sprite
+#     state: default
+#     layers:
+#     - state: default
+#     - state: label
+#       color: brown
+#   - type: Vinyl
+#     labelColor: brown
+#     song:
+#       path: /Audio/_Starlight/RadioStation/Vinyls/music/goonstation/Fart/we_are_number_two.ogg
 
 - type: entity
   parent: BaseVinylSlippery
