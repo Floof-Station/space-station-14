@@ -503,7 +503,7 @@
   parent: BaseVinylDisc
   id: VinylAnonymous
   name: "vinyl: Anonymous"
-  description: "A fast pace hypnotic electronic tune. By: Goonstation"
+  description: "A fast pace hypnotic electronic tune. By: Anonymous420" # Floof - not from goonstation, was By: Goonstation
   components:
   - type: Sprite
     state: default
@@ -1073,22 +1073,23 @@
     song:
       path: /Audio/_Starlight/RadioStation/Vinyls/music/goonstation/atlas.ogg
 
-- type: entity
-  parent: BaseVinylDisc
-  id: VinylAtmosphere
-  name: "vinyl: Atmosphere"
-  description: "A slow pace calming tune. By: Goonstation"
-  components:
-  - type: Sprite
-    state: default
-    layers:
-    - state: default
-    - state: label
-      color: "#2c9040"
-  - type: Vinyl
-    labelColor: "#2c9040"
-    song:
-      path: /Audio/_Starlight/RadioStation/Vinyls/music/goonstation/atmosphere.ogg
+# Floof - copyright, unknown source, not in goonstation
+# - type: entity
+#   parent: BaseVinylDisc
+#   id: VinylAtmosphere
+#   name: "vinyl: Atmosphere"
+#   description: "A slow pace calming tune. By: Goonstation"
+#   components:
+#   - type: Sprite
+#     state: default
+#     layers:
+#     - state: default
+#     - state: label
+#       color: "#2c9040"
+#   - type: Vinyl
+#     labelColor: "#2c9040"
+#     song:
+#       path: /Audio/_Starlight/RadioStation/Vinyls/music/goonstation/atmosphere.ogg
 
 - type: entity
   parent: BaseVinylDisc
@@ -1352,22 +1353,23 @@
     song:
       path: /Audio/_Starlight/RadioStation/Vinyls/music/goonstation/Fart/fart_elise.ogg
 
-- type: entity
-  parent: BaseVinylSlippery
-  id: VinylHonkmas
-  name: "vinyl: Honkmas"
-  description: "A festive tune made by the clown. With love. By: Goonstation"
-  components:
-  - type: Sprite
-    state: default
-    layers:
-    - state: default
-    - state: label
-      color: brown
-  - type: Vinyl
-    labelColor: brown
-    song:
-      path: /Audio/_Starlight/RadioStation/Vinyls/music/goonstation/Fart/honkmas.ogg
+# Floof - copyright, fart cover of What's This? by Danny Elfman
+# - type: entity
+#   parent: BaseVinylSlippery
+#   id: VinylHonkmas
+#   name: "vinyl: Honkmas"
+#   description: "A festive tune made by the clown. With love. By: Goonstation"
+#   components:
+#   - type: Sprite
+#     state: default
+#     layers:
+#     - state: default
+#     - state: label
+#       color: brown
+#   - type: Vinyl
+#     labelColor: brown
+#     song:
+#       path: /Audio/_Starlight/RadioStation/Vinyls/music/goonstation/Fart/honkmas.ogg
 
 - type: entity
   parent: BaseVinylSlippery

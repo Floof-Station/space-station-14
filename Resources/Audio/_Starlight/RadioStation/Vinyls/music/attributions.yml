@@ -74,14 +74,14 @@
   source: "https://www.youtube.com/watch?v=fORzS8OYJmU"
 
 - files: ["peakasshole.ogg"]
-  license: "CC-BY-SA-4.0"
-  copyright: "made by lucifermkshelter (discord)"
+  license: "Custom" # Floof - remix of Space Asshole, was CC-BY-SA-4.0
+  copyright: "Peak Asshole by lucifermkshelter (discord), a remix of Space Asshole by Chris Remo, used under the same special permission from the author, under the condition that the project remains non-commercial and open source. https://chrisremo.bandcamp.com/" # Floof - was made by lucifermkshelter (discord)
   source: "https://github.com/LuciferEOS"
 
 - files: [OpenTTDJourney.ogg]
-  license: "CC-BY-SA-3.0"
-  copyright: "taken from open TTD"
-  source: "https://www.openttd.org/content-creators"
+  license: "Custom" # Floof - OpenMSX is GPL-2.0, was CC-BY-SA-3.0
+  copyright: "OpenTTD journey by -lucas-, rendered from tttheme2.mid of the OpenMSX music set for OpenTTD, licensed under GPL v2" # Floof - was taken from open TTD
+  source: "https://github.com/OpenTTD/OpenMSX/blob/master/src/tttheme2.mid" # Floof - was https://www.openttd.org/content-creators
 
 - files: [cryonauseogenesis.ogg]
   license: "CC-BY-SA-4.0"

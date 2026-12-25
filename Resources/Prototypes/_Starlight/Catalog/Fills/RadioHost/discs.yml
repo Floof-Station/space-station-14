@@ -166,7 +166,7 @@
     - id: VinylAdventureFour
     - id: VinylAdventureFive
     - id: VinylAtlas
-    - id: VinylAtmosphere
+    # - id: VinylAtmosphere # Floof - copyright, unknown source, not in goonstation
     - id: VinylBanjoOne
     - id: VinylBiodome
     - id: VinylBlackWingInterface
@@ -216,6 +216,6 @@
     - id: VinylDiscoPoo
     - id: VinylCoreOfPoo
     - id: VinylFartElise
-    - id: VinylHonkmas
+    # - id: VinylHonkmas # Floof - copyright, fart cover of What's This? by Danny Elfman
     - id: VinylEggshell
     - id: VinylWarriorsHonk
