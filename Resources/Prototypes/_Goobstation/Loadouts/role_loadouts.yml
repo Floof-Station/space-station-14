@@ -5,11 +5,15 @@
   - RadioHostJumpsuit
   - RadioHostOuterClothing
   - CommonBackpack
-  - CivilianShoes
+  - PassengerSocks # Floof
+  - PassengerShoes # Floof - was CivilianShoes
   - Survival
+  - UnderwearTop # Floof - Underwear
+  - UnderwearBottom # Floof - Underwear
   - Trinkets
-  - Scarves
-  - Pins
-  - Pens
+  - Wallet # Floof - Wallets
+  - PassengerNeck # Floof - was Scarves
+  # - Pins # Floof - no Pins group
+  # - Pens # Floof - no Pens group
   - GroupSpeciesBreathTool
   - RadioHostGlasses

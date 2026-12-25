@@ -18,6 +18,11 @@
   equipment:
     jumpsuit: ClothingUniformJumpsuitHawaiYellow
 
+- type: loadout # Floof - removed by Starlight's modular HUD, Floof has no other sunglasses loadout
+  id: RadioHostSunglasses
+  equipment:
+    eyes: ClothingEyesGlassesSunglasses
+
 - type: loadout
   id: OuterclothingFlannelJacketRed
   equipment:
