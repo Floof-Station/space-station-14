@@ -1,3 +1,4 @@
+using Content.Shared.Speech.Components;
 using Content.Server.Chat.Systems;
 using Content.Server.Hands.Systems;
 using Content.Server.Speech.Components;

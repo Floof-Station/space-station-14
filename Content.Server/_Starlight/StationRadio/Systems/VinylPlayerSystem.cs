@@ -1,4 +1,5 @@
 using Content.Server.Station.Systems;
+using Content.Shared.Station.Systems;
 using Content.Shared._Starlight.StationRadio.Events;
 using Content.Shared._Starlight.StationRadio.Systems;
 using Content.Shared._Starlight.StationRadio.Components;
@@ -201,7 +202,7 @@ public sealed partial class VinylPlayerSystem : SharedVinylPlayerSystem
     public void EjectSlot(Entity<VinylPlayerComponent> ent, int slot, EntityUid? user = null)
     {
         if (slot < 0 || slot >= ent.Comp.Slots.Length
-            || !_itemSlots.TryEject(ent, ent.Comp.Slots[slot], user, out var disc))
+            || !_itemSlots.TryEject(ent.Owner, ent.Comp.Slots[slot], user, out var disc))
             return;
 
         if (user != null && _interaction.InRangeUnobstructed(user.Value, ent.Owner))

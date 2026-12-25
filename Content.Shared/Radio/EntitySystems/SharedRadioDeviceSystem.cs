@@ -10,6 +10,7 @@ using Content.Shared.Speech;
 using Content.Shared.Speech.Components;
 
 using Robust.Shared.Prototypes;
+using Content.Shared._Floof.StationRadio; // Floof - Radio Host microphone
 using Content.Shared._Starlight.StationRadio.Components; // Starlight  - Examine the station radio server to see if microphone is active.
 using Content.Shared._Starlight.StationRadio.Systems; // Starlight - Radio Host
 using Robust.Shared.Random; // Starlight - Radio Host
@@ -127,7 +128,7 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
                 ? "handheld-radio-component-on-state"
                 : "handheld-radio-component-off-state");
             // Starlight Start
-            var message = HasComp<StationRadioServerComponent>(ent)
+            var message = HasComp<BroadcastMicrophoneComponent>(ent) // Floof - Radio Host microphone, was StationRadioServerComponent
                 ? Loc.GetString("station-radio-server-microphone-on-use", ("radioState", state))
                 : Loc.GetString("handheld-radio-component-on-use", ("radioState", state));
             // Starlight End
@@ -275,7 +276,7 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
         var transmitRange = ChatTransmitRange.GhostRangeLimit; // Default, all ghosts can hear whispers from radios.
         if (TryComp<StationRadioReceiverComponent>(ent.Owner, out var receiverComp))
         {
-            transmitRange = ChatTransmitRange.HideChat; // Message hidden from chat if from a Station Radio.
+            // transmitRange = ChatTransmitRange.HideChat; // Message hidden from chat if from a Station Radio. // Floof - Radio Host, no TTS so show it in chat
             chatType = !receiverComp.BoostVolume ? InGameICChatType.Whisper : InGameICChatType.Speak; // Radios will talk loudly if at full volume.
         }
         // Starlight - End

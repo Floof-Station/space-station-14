@@ -1,4 +1,5 @@
-- type: ninjaHackingThreat
-  id: DeadDrop
-  announcement: station-syndicate-dead-drop-announcement
-  rule: SyndicateDeadDrop
+# Floof - Radio Host, no game rule for this on Floof
+# - type: ninjaHackingThreat
+#   id: DeadDrop
+#   announcement: station-syndicate-dead-drop-announcement
+#   rule: SyndicateDeadDrop

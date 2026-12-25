@@ -75,7 +75,7 @@ public sealed class StationRadioReceiverWindow : FancyWindow
         {
             HorizontalAlignment = HAlignment.Center,
             FontColorOverride = Color.FromHex("#999696"),
-            StyleClasses = { StyleStarlight.StyleClassLabelSmall },
+            StyleClasses = { "LabelSmall" },
         };
 
         var dial = new BoxContainer

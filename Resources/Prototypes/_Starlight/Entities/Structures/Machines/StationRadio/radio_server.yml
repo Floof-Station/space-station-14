@@ -58,10 +58,11 @@
   - type: Machine
     board: StationRadioServerCircuitboard
   - type: TelecomExempt
-  - type: RadioMicrophone
-    powerRequired: true
-    broadcastChannel: RadioShow
-    unobstructedRequired: true
+# Floof - Radio Host, the broadcast microphone replaces the server's own
+#  - type: RadioMicrophone
+#    powerRequired: true
+#    broadcastChannel: RadioShow
+#    unobstructedRequired: true
   - type: ApcPowerReceiver
 
 - type: entity

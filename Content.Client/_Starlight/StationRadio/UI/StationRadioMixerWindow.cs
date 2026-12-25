@@ -249,7 +249,7 @@ public sealed class StationRadioMixerWindow : FancyWindow
         {
             HorizontalAlignment = HAlignment.Center,
             FontColorOverride = _discColor,
-            StyleClasses = { StyleStarlight.StyleClassLabelSmall },
+            StyleClasses = { "LabelSmall" },
         };
         list.AddChild(dial);
         list.AddChild(time);
@@ -386,7 +386,7 @@ public sealed class StationRadioMixerWindow : FancyWindow
                 Align = Label.AlignMode.Center,
                 MinWidth = 76,
                 MaxWidth = 76,
-                StyleClasses = { StyleStarlight.StyleClassLabelSmall },
+                StyleClasses = { "LabelSmall" },
             };
             SetName(name);
             box.AddChild(_name);
@@ -399,7 +399,7 @@ public sealed class StationRadioMixerWindow : FancyWindow
                 MaxWidth = 76,
                 Text = " ",
                 FontColorOverride = _discColor,
-                StyleClasses = { StyleStarlight.StyleClassLabelSmall },
+                StyleClasses = { "LabelSmall" },
                 Modulate = hidden,
             };
             box.AddChild(_disc);
@@ -412,7 +412,7 @@ public sealed class StationRadioMixerWindow : FancyWindow
                 Text = " ",
                 Align = Label.AlignMode.Center,
                 FontColorOverride = _discColor,
-                StyleClasses = { StyleStarlight.StyleClassLabelSmall },
+                StyleClasses = { "LabelSmall" },
                 Modulate = hidden,
             };
             box.AddChild(_time);

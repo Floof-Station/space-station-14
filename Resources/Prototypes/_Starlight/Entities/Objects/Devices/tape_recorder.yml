@@ -69,7 +69,7 @@
     size: Tiny
   - type: Damageable
   - type: TapeCassette
-    maxCapacity: 180
+    maxCapacity: 1800 # Floof - 30 minutes, was 180
     repairWhitelist:
       tags:
       - Screwdriver
