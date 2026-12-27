@@ -1393,3 +1393,10 @@ Entries:
   id: 168
   time: '2026-12-25T11:41:29.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/502
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: Ported the nuclear reactor and gas turbine from Far Horizons.
+  id: 169
+  time: '2026-12-27T11:44:48.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/505
