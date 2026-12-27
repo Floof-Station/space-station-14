@@ -2,6 +2,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server.DeviceLinking.Systems;
+using Content.Shared.DeviceLinking.Components;
+using Content.Shared.DeviceLinking.Systems;
 using Content.Shared._FarHorizons.Power.Generation.FissionGenerator;
 using Content.Shared.Database;
 using Content.Shared.DeviceLinking;
@@ -40,7 +42,7 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
         SubscribeLocalEvent<NuclearReactorMonitorComponent, MapInitEvent>(OnMapInit);
 
         SubscribeLocalEvent<NuclearReactorMonitorComponent, NewLinkEvent>(OnNewLink);
-        SubscribeLocalEvent<NuclearReactorMonitorComponent, PortDisconnectedEvent>(OnPortDisconnected);
+        SubscribeLocalEvent<NuclearReactorMonitorComponent, SinkPortDisconnectedEvent>(OnPortDisconnected);
 
         SubscribeLocalEvent<NuclearReactorMonitorComponent, ReactorControlRodModifyMessage>(OnControlRodMessage);
 
@@ -51,7 +53,7 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
     {
         if (!_entityManager.TryGetComponent<DeviceLinkSinkComponent>(uid, out var sink))
             return;
-        
+
         foreach(var source in sink.LinkedSources)
         {
             if (!HasComp<NuclearReactorComponent>(source))
@@ -72,7 +74,7 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
         Dirty(uid, comp);
     }
 
-    private void OnPortDisconnected(EntityUid uid, NuclearReactorMonitorComponent comp, ref PortDisconnectedEvent args)
+    private void OnPortDisconnected(EntityUid uid, NuclearReactorMonitorComponent comp, ref SinkPortDisconnectedEvent args)
     {
         if (args.Port != comp.LinkingPort)
             return;
@@ -148,7 +150,7 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
             var key = new KeyValuePair<EntityUid, EntityUid>(args.Actor, uid);
             if(!_logQueue.TryGetValue(key, out var value))
                 _logQueue.Add(key, new LogData {
-                    CreationTime = _gameTiming.RealTime, 
+                    CreationTime = _gameTiming.RealTime,
                     Reactor = comp.reactor!.Value,
                     SetControlRodInsertion = reactor.ControlRodInsertion
                 });
@@ -172,7 +174,7 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
     {
         if(comp.Unlimited)
             return;
-        
+
         if (!_entityManager.TryGetComponent<DeviceLinkSinkComponent>(uid, out var sink) || sink.LinkedSources.Count < 1)
             return;
 
@@ -192,7 +194,7 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
 
         _uiSystem.CloseUi(uid, NuclearReactorUiKey.Key);
         comp.reactor = null;
-        _signal.RemoveSinkFromSource(uidReactor.Value, uid, source, sink);
+        _signal.RemoveSinkFromSource((uidReactor.Value, source), (uid, sink));
         Dirty(uid, comp);
     }
 }

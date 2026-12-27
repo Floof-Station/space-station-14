@@ -122,7 +122,7 @@
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: BasicDevice
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 200
   - type: DeviceLinkSource
     range: 50
@@ -200,7 +200,7 @@
   - type: Lock
     unlockOnClick: false
   - type: WarpPoint
-    location: Nuclear Reactor
+    location: location-nuclear-reactor
     blacklist:
       tags:
       - GhostOnlyWarp
@@ -265,7 +265,7 @@
 - type: entity
   id: NuclearReactorSmall
   parent: [BaseNuclearReactorSmall, NuclearReactorCrew, ReactorPrefab5x5Normal]
-  
+
 - type: entity
   id: NuclearReactorSmallRandom
   parent: [BaseNuclearReactorSmall, NuclearReactorCrew, ReactorPrefabRandom]
@@ -427,13 +427,13 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: Sprite
-      sprite: Markers/teg_arrow.rsi
+      sprite: Markers/directional_arrow_indicator.rsi
       color: "#FFFFFFBB"
       layers:
-        - state: arrow
+        - state: blue_arrow
           rotation: 90
           offset: 3, 1
-        - state: arrow
+        - state: blue_arrow
           rotation: 90
           offset: -3, -1
     - type: TimedDespawn
@@ -449,10 +449,10 @@
   components:
     - type: Sprite
       layers:
-        - state: arrow
+        - state: blue_arrow
           rotation: 0
           offset: -1, 2
-        - state: arrow
+        - state: blue_arrow
           rotation: 180
           offset: 1, 2
 

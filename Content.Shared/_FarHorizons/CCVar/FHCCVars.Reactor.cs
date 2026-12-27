@@ -8,22 +8,22 @@ public sealed partial class FHCCVars
     /// Changes the overall rate of reaction events
     /// </summary>
     public static readonly CVarDef<float> ReactionRate =
-        CVarDef.Create("reactor.reaction_rate", 10f, CVar.SERVERONLY);
+        CVarDef.Create("reactor.reaction_rate", 5f, CVar.SERVERONLY); // Floof - reactor balance
 
     /// <summary>
     /// Changes the likelyhood of neutron interactions
     /// </summary>
     public static readonly CVarDef<float> NeutronReactionBias =
-        CVarDef.Create("reactor.neutron_reaction_bias", 1f, CVar.SERVERONLY);
+        CVarDef.Create("reactor.neutron_reaction_bias", 1.5f, CVar.SERVERONLY); // Floof - reactor balance
 
-    
+
     /// <summary>
     /// The amount of a property consumed by a reaction
     /// </summary>
     public static readonly CVarDef<float> ReactionReactant =
         CVarDef.Create("reactor.reaction_reactant", 0.01f, CVar.SERVERONLY);
 
-    
+
     /// <summary>
     /// The amount of a property resultant from a reaction
     /// </summary>
@@ -34,19 +34,19 @@ public sealed partial class FHCCVars
     /// Multiplier for heating from neutron stimulated reactions
     /// </summary>
     public static readonly CVarDef<float> StimulatedHeatingFactor =
-        CVarDef.Create("reactor.stimulated_heating_factor", 1f, CVar.SERVERONLY);
+        CVarDef.Create("reactor.stimulated_heating_factor", 1.5f, CVar.SERVERONLY); // Floof - reactor balance
 
     /// <summary>
     /// Multiplier for heating from spontaneous reactions
     /// </summary>
     public static readonly CVarDef<float> SpontaneousHeatingFactor =
-        CVarDef.Create("reactor.spontaneous_heating_factor", 1f, CVar.SERVERONLY);
+        CVarDef.Create("reactor.spontaneous_heating_factor", 0f, CVar.SERVERONLY); // Floof - reactor balance
 
     /// <summary>
     /// Multiplier for how much reactant/product is consumed/produced in spontaneous reactions
     /// </summary>
     public static readonly CVarDef<float> SpontaneousReactionConsumptionMultiplier =
-        CVarDef.Create("reactor.spontaneous_reaction_consumption_multiplier", 1f, CVar.SERVERONLY);
+        CVarDef.Create("reactor.spontaneous_reaction_consumption_multiplier", 0.5f, CVar.SERVERONLY); // Floof - reactor balance
 
     /// <summary>
     /// Temperature (in C) when people's bare hands can be burnt
@@ -59,5 +59,5 @@ public sealed partial class FHCCVars
     /// </summary>
     public static readonly CVarDef<float> ReactorPartBurnTemp =
         CVarDef.Create("reactor.part_burn_temp", 400f, CVar.SERVERONLY);
-    
+
 }

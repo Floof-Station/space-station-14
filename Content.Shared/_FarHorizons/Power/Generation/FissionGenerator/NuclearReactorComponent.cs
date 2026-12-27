@@ -1,3 +1,5 @@
+using Content.Shared.Radio;
+using Content.Shared.AlertLevel;
 using Content.Shared.Atmos;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.DeviceLinking;
@@ -130,7 +132,7 @@ public sealed partial class NuclearReactorComponent : Component
     /// Radio channel to send alerts to
     /// </summary>
     [DataField]
-    public string EngineeringChannel = "Engineering";
+    public ProtoId<RadioChannelPrototype> EngineeringChannel = "Engineering";
 
     /// <summary>
     /// Last reported temperature during overheat events
@@ -148,7 +150,7 @@ public sealed partial class NuclearReactorComponent : Component
     /// Alert level to set after meltdown
     /// </summary>
     [DataField]
-    public string MeltdownAlertLevel = "yellow";
+    public ProtoId<AlertLevelPrototype> MeltdownAlertLevel = "Yellow";
 
     /// <summary>
     /// The minimum radiation from the melted reactor
@@ -318,14 +320,14 @@ public sealed partial class NuclearReactorComponent : Component
     /// <summary>
     /// The proto ID of the "Retract Control Rods" sink port
     /// </summary>
-    [DataField("controlRodRetractPort", customTypeSerializer: typeof(PrototypeIdSerializer<SinkPortPrototype>))]
-    public string ControlRodRetractPort = "RetractControlRods";
+    [DataField("controlRodRetractPort")]
+    public ProtoId<SinkPortPrototype> ControlRodRetractPort = "RetractControlRods";
 
     /// <summary>
     /// The proto ID of the "Insert Control Rods" sink port
     /// </summary>
-    [DataField("controlRodInsertPort", customTypeSerializer: typeof(PrototypeIdSerializer<SinkPortPrototype>))]
-    public string ControlRodInsertPort = "InsertControlRods";
+    [DataField("controlRodInsertPort")]
+    public ProtoId<SinkPortPrototype> ControlRodInsertPort = "InsertControlRods";
 
     /// <summary>
     /// The signal state of the retract control rods port

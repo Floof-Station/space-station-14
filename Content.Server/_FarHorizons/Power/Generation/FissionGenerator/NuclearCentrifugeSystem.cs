@@ -1,3 +1,4 @@
+using Robust.Shared.Prototypes;
 using Content.Server.Popups;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Stack;
@@ -15,6 +16,8 @@ namespace Content.Server._FarHorizons.Power.Generation.FissionGenerator;
 
 public sealed partial class NuclearCentrifugeSystem : EntitySystem
 {
+    private static readonly EntProtoId PlutoniumIngot = "IngotPlutonium1";
+
     [Dependency] private EntityManager _entityManager = default!;
     [Dependency] private StackSystem _stackSystem = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
@@ -50,7 +53,7 @@ public sealed partial class NuclearCentrifugeSystem : EntitySystem
         {
             if(!comp.Processing)
                 continue;
-            
+
             if(comp.FuelToExtract>0)
             {
                 var delta = Math.Min(comp.FuelToExtract, 0.5f);
@@ -62,9 +65,9 @@ public sealed partial class NuclearCentrifugeSystem : EntitySystem
                 if(comp.ExtractedFuel > 1)
                 {
                     // If this while loop causes problems, blame whoever put 1.78e308 plutonium in the centrifuge
-                    while (comp.ExtractedFuel > 1) 
+                    while (comp.ExtractedFuel > 1)
                     {
-                        var plutoniumStack = Spawn("IngotPlutonium1", Transform(uid).Coordinates);
+                        var plutoniumStack = Spawn(PlutoniumIngot, Transform(uid).Coordinates);
                         _stackSystem.SetCount(plutoniumStack, Math.Clamp((int)Math.Floor(comp.ExtractedFuel), 1, _stackSize));
                         comp.ExtractedFuel -= _stackSystem.GetCount(plutoniumStack);
                         _stackSystem.TryMergeToContacts(plutoniumStack);

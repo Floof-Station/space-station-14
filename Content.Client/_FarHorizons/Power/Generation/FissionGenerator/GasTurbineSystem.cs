@@ -1,3 +1,4 @@
+using Robust.Shared.Prototypes;
 using Content.Client.Examine;
 using Content.Shared._FarHorizons.Power.Generation.FissionGenerator;
 using Content.Shared.Containers.ItemSlots;
@@ -16,6 +17,9 @@ namespace Content.Client._FarHorizons.Power.Generation.FissionGenerator;
 
 public sealed partial class GasTurbineSystem : EntitySystem
 {
+    private static readonly EntProtoId SparkEffect = "GasTurbineSparkEffect";
+    private static readonly EntProtoId SmokeEffect = "GasTurbineSmokeEffect";
+
     [Dependency] private AnimationPlayerSystem _animationPlayer = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedMapSystem _mapSystem = default!;
@@ -78,7 +82,7 @@ public sealed partial class GasTurbineSystem : EntitySystem
             return;
         }
 
-        if (Math.Abs(comp.RPM - comp.AnimRPM) > comp.BestRPM * 0.1) 
+        if (Math.Abs(comp.RPM - comp.AnimRPM) > comp.BestRPM * 0.1)
             _animationPlayer.Stop(uid, state); // Current anim is stale, time for a new one
 
         if (_animationPlayer.HasRunningAnimation(uid, state))
@@ -144,10 +148,10 @@ public sealed partial class GasTurbineSystem : EntitySystem
         }
 
         if(comp.IsSparking)
-            Spawn("GasTurbineSparkEffect", coordinates.Offset(new(_random.NextFloat(-1, 1),_random.NextFloat(-1, 1))));
+            Spawn(SparkEffect, coordinates.Offset(new(_random.NextFloat(-1, 1),_random.NextFloat(-1, 1))));
 
         if(comp.IsSmoking)
-            Spawn("GasTurbineSmokeEffect", coordinates.Offset(new(_random.NextFloat(-1, 1),_random.NextFloat(-1, 1))));
+            Spawn(SmokeEffect, coordinates.Offset(new(_random.NextFloat(-1, 1),_random.NextFloat(-1, 1))));
     }
 
     private void OnEjectAttempt(EntityUid uid, GasTurbineComponent comp, ref ItemSlotEjectAttemptEvent args)

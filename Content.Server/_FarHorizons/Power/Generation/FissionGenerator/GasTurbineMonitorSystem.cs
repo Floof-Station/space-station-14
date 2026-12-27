@@ -2,6 +2,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server.DeviceLinking.Systems;
+using Content.Shared.DeviceLinking.Components;
+using Content.Shared.DeviceLinking.Systems;
 using Content.Shared._FarHorizons.Power.Generation.FissionGenerator;
 using Content.Shared.Database;
 using Content.Shared.DeviceLinking;
@@ -41,7 +43,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
         SubscribeLocalEvent<GasTurbineMonitorComponent, MapInitEvent>(OnMapInit);
 
         SubscribeLocalEvent<GasTurbineMonitorComponent, NewLinkEvent>(OnNewLink);
-        SubscribeLocalEvent<GasTurbineMonitorComponent, PortDisconnectedEvent>(OnPortDisconnected);
+        SubscribeLocalEvent<GasTurbineMonitorComponent, SinkPortDisconnectedEvent>(OnPortDisconnected);
 
         SubscribeLocalEvent<GasTurbineMonitorComponent, GasTurbineChangeFlowRateMessage>(OnTurbineFlowRateChanged);
         SubscribeLocalEvent<GasTurbineMonitorComponent, GasTurbineChangeStatorLoadMessage>(OnTurbineStatorLoadChanged);
@@ -74,7 +76,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
         Dirty(uid, comp);
     }
 
-    private void OnPortDisconnected(EntityUid uid, GasTurbineMonitorComponent comp, ref PortDisconnectedEvent args)
+    private void OnPortDisconnected(EntityUid uid, GasTurbineMonitorComponent comp, ref SinkPortDisconnectedEvent args)
     {
         if (args.Port != comp.LinkingPort)
             return;
@@ -163,7 +165,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
             else
                 value.SetFlowRate = turbine.FlowRate;
         }
-            
+
         _turbineSystem.UpdateUI(uid, turbine);
 
         return;
@@ -176,7 +178,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
                 turbine.FlowRate = newSet;
                 return true;
             }
-            return false; 
+            return false;
         }
     }
 
@@ -184,7 +186,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
     {
         if (!TryGetTurbineComp(comp, out var turbine))
             return;
-        
+
         if (TrySetStatorLoad())
         {
             // Data is sent to a log queue to avoid spamming the admin log when adjusting values rapidly
@@ -212,7 +214,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
                 turbine.StatorLoad = newSet;
                 return true;
             }
-            return false; 
+            return false;
         }
     }
     #endregion
@@ -246,7 +248,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
 
         _uiSystem.CloseUi(uid, GasTurbineUiKey.Key);
         comp.turbine = null;
-        _signal.RemoveSinkFromSource(uidTurbine.Value, uid, source, sink);
+        _signal.RemoveSinkFromSource((uidTurbine.Value, source), (uid, sink));
         Dirty(uid, comp);
     }
 }

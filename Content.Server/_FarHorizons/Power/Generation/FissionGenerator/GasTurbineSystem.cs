@@ -1,7 +1,11 @@
+using Content.Shared.Explosion;
+using Robust.Shared.Prototypes;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Atmos.Piping.Components;
 using Content.Server.Audio;
 using Content.Server.DeviceLinking.Systems;
+using Content.Shared.DeviceLinking.Payloads;
+using Content.Shared.DeviceLinking.Systems;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.NodeContainer.EntitySystems;
 using Content.Server.NodeContainer.Nodes;
@@ -45,6 +49,12 @@ namespace Content.Server._FarHorizons.Power.Generation.FissionGenerator;
 
 public sealed partial class GasTurbineSystem : EntitySystem
 {
+    private static readonly EntProtoId AlarmEntity = "GasTurbineAlarmEntity";
+    private static readonly EntProtoId BladeShrapnel = "GasTurbineBladeShrapnel";
+    private static readonly EntProtoId DefaultBlade = "SteelGasTurbineBlade";
+    private static readonly EntProtoId DefaultStator = "SteelGasTurbineStator";
+    private static readonly ProtoId<ExplosionPrototype> FailureExplosion = "Default";
+
     [Dependency] private AmbientSoundSystem _ambientSoundSystem = default!;
     [Dependency] private AtmosphereSystem _atmosphereSystem = default!;
     [Dependency] private AudioSystem _audio = default!;
@@ -104,11 +114,12 @@ public sealed partial class GasTurbineSystem : EntitySystem
         SubscribeLocalEvent<GasTurbineComponent, GasTurbineChangeStatorLoadMessage>(OnTurbineStatorLoadChanged);
 
         SubscribeLocalEvent<GasTurbineComponent, SignalReceivedEvent>(OnSignalReceived);
-        SubscribeLocalEvent<GasTurbineComponent, PortDisconnectedEvent>(OnPortDisconnected);
+        SubscribeLocalEvent<GasTurbineComponent, SignalReceivedEvent<LogicStatePayload>>(OnLogicSignalReceived);
+        SubscribeLocalEvent<GasTurbineComponent, SinkPortDisconnectedEvent>(OnPortDisconnected);
 
         SubscribeLocalEvent<GasTurbineComponent, AnchorStateChangedEvent>(OnAnchorChanged);
         SubscribeLocalEvent<GasTurbineComponent, UnanchorAttemptEvent>(OnUnanchorAttempt);
-        
+
         SubscribeLocalEvent<GasTurbineComponent, InteractUsingEvent>(RepairTurbine);
         SubscribeLocalEvent<GasTurbineComponent, RepairDoAfterEvent>(OnRepairTurbineFinished);
     }
@@ -126,8 +137,8 @@ public sealed partial class GasTurbineSystem : EntitySystem
 
         UpdatePartValues(comp);
 
-        comp.AlarmAudioOvertemp = SpawnAttachedTo("GasTurbineAlarmEntity", new(uid, 0, 0));
-        comp.AlarmAudioUnderspeed = SpawnAttachedTo("GasTurbineAlarmEntity", new(uid, 0, 0));
+        comp.AlarmAudioOvertemp = SpawnAttachedTo(AlarmEntity, new(uid, 0, 0));
+        comp.AlarmAudioUnderspeed = SpawnAttachedTo(AlarmEntity, new(uid, 0, 0));
         _ambientSoundSystem.SetSound(comp.AlarmAudioUnderspeed.Value, new SoundPathSpecifier("/Audio/_FarHorizons/Machines/alarm_beep.ogg"));
         _ambientSoundSystem.SetVolume(comp.AlarmAudioUnderspeed.Value, -4);
     }
@@ -259,12 +270,12 @@ public sealed partial class GasTurbineSystem : EntitySystem
             var NewRPM = DeltaE - EnergyGenerated > 0
                 ? comp.RPM + (float)Math.Sqrt(2 * (Math.Max(DeltaE - EnergyGenerated, 0) / comp.TurbineMass))
                 : comp.RPM - (float)Math.Sqrt(2 * (Math.Max(EnergyGenerated - DeltaE, 0) / comp.TurbineMass));
-            
+
             var NextGen = comp.StatorLoad * (Math.Max(NewRPM, 0) / 60);
             var NextRPM = DeltaE - NextGen > 0
                 ? comp.RPM + (float)Math.Sqrt(2 * (Math.Max(DeltaE - NextGen, 0) / comp.TurbineMass))
                 : comp.RPM - (float)Math.Sqrt(2 * (Math.Max(NextGen - DeltaE, 0) / comp.TurbineMass));
-            
+
             if (NewRPM < 0 || NextRPM < 0)
             {
                 // Stator load is too high
@@ -348,14 +359,14 @@ public sealed partial class GasTurbineSystem : EntitySystem
     }
 
     private static bool AdjustStatorLoad(GasTurbineComponent turbine, float change)
-    { 
+    {
         var newSet = Math.Max(turbine.StatorLoad + change, 1000f);
         if (turbine.StatorLoad != newSet)
         {
             turbine.StatorLoad = newSet;
             return true;
         }
-        return false; 
+        return false;
     }
 
     private void TearApart(EntityUid uid, GasTurbineComponent comp)
@@ -363,7 +374,7 @@ public sealed partial class GasTurbineSystem : EntitySystem
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Effects/metal_break5.ogg"), uid, AudioParams.Default);
         _popupSystem.PopupEntity(Loc.GetString("gas-turbine-explode", ("owner", uid)), uid, PopupType.LargeCaution);
 
-        _explosion.QueueExplosion(uid, "Default", comp.RPM / 10, 15, 5, 0, canCreateVacuum: false);
+        _explosion.QueueExplosion(uid, FailureExplosion, comp.RPM / 10, 15, 5, 0, canCreateVacuum: false);
 
         if (comp.RPM > comp.BestRPM / 6) // If it's barely moving then there's not really reason it would throw shrapnel
             ShootShrapnel(uid);
@@ -383,7 +394,7 @@ public sealed partial class GasTurbineSystem : EntitySystem
         var ShrapnelCount = _random.Next(5, 20);
         for (var i=0;i< ShrapnelCount; i++)
         {
-            _gun.ShootProjectile(Spawn("GasTurbineBladeShrapnel", _transformSystem.GetMapCoordinates(uid)), _random.NextAngle().ToVec().Normalized(), _random.NextVector2(2, 6), uid, uid);
+            _gun.ShootProjectile(Spawn(BladeShrapnel, _transformSystem.GetMapCoordinates(uid)), _random.NextAngle().ToVec().Normalized(), _random.NextVector2(2, 6), uid, uid);
         }
     }
     #endregion
@@ -438,7 +449,7 @@ public sealed partial class GasTurbineSystem : EntitySystem
             else
                 value.SetFlowRate = turbine.FlowRate;
         }
-            
+
         UpdateUI(uid, turbine);
 
         return;
@@ -451,7 +462,7 @@ public sealed partial class GasTurbineSystem : EntitySystem
                 turbine.FlowRate = newSet;
                 return true;
             }
-            return false; 
+            return false;
         }
     }
 
@@ -483,7 +494,7 @@ public sealed partial class GasTurbineSystem : EntitySystem
                 turbine.StatorLoad = newSet;
                 return true;
             }
-            return false; 
+            return false;
         }
     }
 
@@ -525,9 +536,17 @@ public sealed partial class GasTurbineSystem : EntitySystem
 
     private void OnSignalReceived(EntityUid uid, GasTurbineComponent comp, ref SignalReceivedEvent args)
     {
-        var state = SignalState.Momentary;
-        args.Data?.TryGetValue(DeviceNetworkConstants.LogicState, out state);
-        
+        OnSignalReceived(uid, comp, args, SignalState.Momentary);
+    }
+
+    private void OnLogicSignalReceived(EntityUid uid, GasTurbineComponent comp, ref SignalReceivedEvent<LogicStatePayload> args)
+    {
+        OnSignalReceived(uid, comp, args, args.Data.State);
+    }
+
+    private void OnSignalReceived(EntityUid uid, GasTurbineComponent comp, SignalReceivedEvent args, SignalState state)
+    {
+
         if (args.Port == comp.StatorLoadIncreasePort)
             comp.IncreasePortState = state;
         else if (args.Port == comp.StatorLoadDecreasePort)
@@ -542,7 +561,7 @@ public sealed partial class GasTurbineSystem : EntitySystem
         _adminLogger.Add(LogType.Action, $"{ToPrettyString(args.Trigger):trigger} set the stator load on {ToPrettyString(uid):target} to {logtext}");
     }
 
-    private void OnPortDisconnected(EntityUid uid, GasTurbineComponent comp, ref PortDisconnectedEvent args)
+    private void OnPortDisconnected(EntityUid uid, GasTurbineComponent comp, ref SinkPortDisconnectedEvent args)
     {
         if (args.Port == comp.StatorLoadIncreasePort)
             comp.IncreasePortState = SignalState.Low;
@@ -634,8 +653,8 @@ public sealed partial class GasTurbineSystem : EntitySystem
     private void OnRejuvenate(EntityUid uid, GasTurbineComponent comp, ref RejuvenateEvent args)
     {
         comp.RPM = 0;
-        comp.CurrentBlade ??= SpawnInContainerOrDrop("SteelGasTurbineBlade", uid, BladeContainer);
-        comp.CurrentStator ??= SpawnInContainerOrDrop("SteelGasTurbineStator", uid, StatorContainer);
+        comp.CurrentBlade ??= SpawnInContainerOrDrop(DefaultBlade, uid, BladeContainer);
+        comp.CurrentStator ??= SpawnInContainerOrDrop(DefaultStator, uid, StatorContainer);
         UpdatePartValues(comp);
         comp.Ruined = false;
         comp.FlowRate = 200;
@@ -659,7 +678,7 @@ public sealed partial class GasTurbineSystem : EntitySystem
     {
         if (args.Cancelled)
             return;
-            
+
         if (comp.RPM < 1)
             return;
 
@@ -716,7 +735,7 @@ public sealed partial class GasTurbineSystem : EntitySystem
         }
     }
 
-    
+
     private void OnExamined(Entity<GasTurbineComponent> ent, ref ExaminedEvent args)
     {
         var comp = ent.Comp;

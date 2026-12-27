@@ -1,3 +1,5 @@
+using Content.Shared.Damage.Prototypes;
+using Robust.Shared.Prototypes;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Radiation.Systems;
 using Content.Shared._FarHorizons.Power.Generation.FissionGenerator;
@@ -13,6 +15,9 @@ namespace Content.Server._FarHorizons.Power.Generation.FissionGenerator;
 
 public sealed partial class ReactorPartSystem
 {
+    private static readonly ProtoId<DamageTypePrototype> RadiationDamage = "Radiation";
+    private static readonly ProtoId<DamageTypePrototype> HeatDamage = "Heat";
+
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private EntityManager _entityManager = default!;
     [Dependency] private RadiationSystem _radiation = default!;
@@ -122,7 +127,7 @@ public sealed partial class ReactorPartSystem
 
         var dict = _damageable.GetPositiveDamage((args.Target, damageable)).DamageDict;
 
-        var dmgKey = "Radiation";
+        var dmgKey = RadiationDamage;
         var dmg = (properties.NeutronRadioactivity * 20) + (properties.Radioactivity * 10) + (properties.FissileIsotopes * 5);
 
         if (!dict.TryAdd(dmgKey, dmg))
@@ -170,13 +175,13 @@ public sealed partial class ReactorPartSystem
 
             // Giant string of if/else that makes sure it will interfere only as much as it needs to
             if (burncomp.Damage == null)
-                burncomp.Damage = new() { DamageDict = new() { { "Heat", damage } } };
+                burncomp.Damage = new() { DamageDict = new() { { HeatDamage, damage } } };
             else if (burncomp.Damage.DamageDict == null)
-                burncomp.Damage.DamageDict = new() { { "Heat", damage } };
-            else if (!burncomp.Damage.DamageDict.ContainsKey("Heat"))
-                burncomp.Damage.DamageDict.Add("Heat", damage);
+                burncomp.Damage.DamageDict = new() { { HeatDamage, damage } };
+            else if (!burncomp.Damage.DamageDict.ContainsKey(HeatDamage))
+                burncomp.Damage.DamageDict.Add(HeatDamage, damage);
             else
-                burncomp.Damage.DamageDict["Heat"] = damage;
+                burncomp.Damage.DamageDict[HeatDamage] = damage;
         }
 
         _appearance.SetData(uid, ReactorPartVisuals.HeatDistort, component.Temperature > Atmospherics.T0C + ReactorPartBurnTemp);

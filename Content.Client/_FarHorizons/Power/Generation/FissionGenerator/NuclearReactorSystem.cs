@@ -1,3 +1,4 @@
+using Robust.Shared.Prototypes;
 using Content.Client.Examine;
 using Content.Shared._FarHorizons.Power.Generation.FissionGenerator;
 using Robust.Client.GameObjects;
@@ -10,6 +11,9 @@ namespace Content.Client._FarHorizons.Power.Generation.FissionGenerator;
 
 public sealed partial class NuclearReactorSystem : EntitySystem
 {
+    private static readonly EntProtoId SmokeEffect = "NuclearReactorSmokeEffect";
+    private static readonly EntProtoId FireEffect = "NuclearReactorFireEffect";
+
     [Dependency] private IResourceCache _resourceCache = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedMapSystem _mapSystem = default!;
@@ -112,7 +116,7 @@ public sealed partial class NuclearReactorSystem : EntitySystem
             }
         }
     }
-    
+
     // If there was a particle system, I would use it, for now I'm just stealing the jetpack's system like I'm not supposed to
     private void UpdateParticles(EntityUid uid, NuclearReactorComponent comp)
     {
@@ -138,9 +142,9 @@ public sealed partial class NuclearReactorSystem : EntitySystem
         }
 
         if(comp.IsSmoking)
-            Spawn("NuclearReactorSmokeEffect", coordinates.Offset(new(_random.NextFloat(-1, 1),_random.NextFloat(-1, 1))));
+            Spawn(SmokeEffect, coordinates.Offset(new(_random.NextFloat(-1, 1),_random.NextFloat(-1, 1))));
 
         if(comp.IsBurning)
-            Spawn("NuclearReactorFireEffect", coordinates.Offset(new(_random.NextFloat(-1, 1),_random.NextFloat(-1, 1))));
+            Spawn(FireEffect, coordinates.Offset(new(_random.NextFloat(-1, 1),_random.NextFloat(-1, 1))));
     }
 }

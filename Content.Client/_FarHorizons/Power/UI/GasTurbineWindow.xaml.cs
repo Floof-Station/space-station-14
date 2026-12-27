@@ -225,9 +225,11 @@ public sealed partial class GasTurbineWindow : FancyWindow
         {
             BladeEntityView.SetEntity(msg.Blade!.Value);
             BladeInfoName.Text = Identity.Name(_entityManager.GetEntity(msg.Blade!.Value), _entityManager);
-        }  
+        }
 
         BladeInfo.Visible = bladeExists;
+        BladeInfoName.Visible = bladeExists;
+        BladeEntityView.Visible = bladeExists;
         BladeInfoIntegrity.Text = Math.Round(msg.Health * 100 / msg.HealthMax).ToString() + "%";
         BladeInfoStress.Text = Math.Round(msg.RPM * 100 / (msg.BestRPM * 1.2)).ToString() + "%";
 
@@ -239,6 +241,8 @@ public sealed partial class GasTurbineWindow : FancyWindow
         }
 
         StatorInfo.Visible = statorExists;
+        StatorInfoName.Visible = statorExists;
+        StatorEntityView.Visible = statorExists;
         StatorInfoPotential.Text = Loc.GetString("gas-turbine-ui-power", ("power", msg.PowerGeneration));
         StatorInfoSupply.Text = Loc.GetString("gas-turbine-ui-power", ("power", msg.PowerSupply));
     }

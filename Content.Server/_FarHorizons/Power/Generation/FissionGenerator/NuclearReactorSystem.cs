@@ -1,10 +1,14 @@
+using Content.Shared.Explosion;
 using Content.Server.Administration.Logs;
 using Content.Server.AlertLevel;
+using Content.Shared.DeviceLinking.Payloads;
+using Content.Shared.AlertLevel;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Atmos.Piping.Components;
 using Content.Server.Audio;
 using Content.Server.Chat.Systems;
 using Content.Server.DeviceLinking.Systems;
+using Content.Shared.DeviceLinking.Systems;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.NodeContainer.EntitySystems;
 using Content.Server.NodeContainer.Nodes;
@@ -12,6 +16,7 @@ using Content.Server.Popups;
 using Content.Server.Radiation.Systems;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.Station.Systems;
+using Content.Shared.Station.Systems;
 using Content.Shared._FarHorizons.Materials.Systems;
 using Content.Shared._FarHorizons.Power.Generation.FissionGenerator;
 using Content.Shared.Atmos;
@@ -51,6 +56,11 @@ namespace Content.Server._FarHorizons.Power.Generation.FissionGenerator;
 
 public sealed partial class NuclearReactorSystem : EntitySystem
 {
+    private static readonly EntProtoId AlarmEntity = "ReactorAlarmEntity";
+    private static readonly EntProtoId DebrisChunk = "NuclearDebrisChunk";
+    private static readonly ProtoId<WeightedRandomPrototype> RandomParts = "NuclearReactorRandomParts";
+    private static readonly ProtoId<ExplosionPrototype> MeltdownExplosion = "Radioactive";
+
     // The great wall of dependencies
     [Dependency] private AlertLevelSystem _alertLevel = default!;
     [Dependency] private AmbientSoundSystem _ambientSoundSystem = default!;
@@ -118,7 +128,8 @@ public sealed partial class NuclearReactorSystem : EntitySystem
 
         // Signal events
         SubscribeLocalEvent<NuclearReactorComponent, SignalReceivedEvent>(OnSignalReceived);
-        SubscribeLocalEvent<NuclearReactorComponent, PortDisconnectedEvent>(OnPortDisconnected);
+        SubscribeLocalEvent<NuclearReactorComponent, SignalReceivedEvent<LogicStatePayload>>(OnLogicSignalReceived);
+        SubscribeLocalEvent<NuclearReactorComponent, SinkPortDisconnectedEvent>(OnPortDisconnected);
 
         // Anchor events
         SubscribeLocalEvent<NuclearReactorComponent, AnchorStateChangedEvent>(OnAnchorChanged);
@@ -128,7 +139,7 @@ public sealed partial class NuclearReactorSystem : EntitySystem
     private void OnInit(EntityUid uid, NuclearReactorComponent comp, ref MapInitEvent args)
     {
         _signal.EnsureSinkPorts(uid, comp.ControlRodInsertPort, comp.ControlRodRetractPort);
-        
+
         _slotsSystem.AddItemSlot(uid, NuclearReactorComponent.PartSlotId, comp.PartSlot);
         comp.PartStorage = _containerSystem.EnsureContainer<Container>(uid, NuclearReactorComponent.PartStorageId);
 
@@ -143,10 +154,10 @@ public sealed partial class NuclearReactorSystem : EntitySystem
         ApplyPrefab(uid, comp);
 
         // I hate everything about this, but it ensures the audio doesn't just stop if you don't look at it
-        comp.AlarmAudioHighThermal = SpawnAttachedTo("ReactorAlarmEntity", new(uid, 0, 0));
-        comp.AlarmAudioHighTemp = SpawnAttachedTo("ReactorAlarmEntity", new(uid, 0, 0));
+        comp.AlarmAudioHighThermal = SpawnAttachedTo(AlarmEntity, new(uid, 0, 0));
+        comp.AlarmAudioHighTemp = SpawnAttachedTo(AlarmEntity, new(uid, 0, 0));
         _ambientSoundSystem.SetSound(comp.AlarmAudioHighTemp.Value, new SoundPathSpecifier("/Audio/_FarHorizons/Machines/reactor_alarm_2.ogg"));
-        comp.AlarmAudioHighRads = SpawnAttachedTo("ReactorAlarmEntity", new(uid, 0, 0));
+        comp.AlarmAudioHighRads = SpawnAttachedTo(AlarmEntity, new(uid, 0, 0));
         _ambientSoundSystem.SetSound(comp.AlarmAudioHighRads.Value, new SoundPathSpecifier("/Audio/_FarHorizons/Machines/reactor_alarm_3.ogg"));
     }
 
@@ -183,9 +194,9 @@ public sealed partial class NuclearReactorSystem : EntitySystem
 
         void RandomComponent(Vector2i pos)
         {
-            var source = "NuclearReactorRandomParts";
+            var source = RandomParts;
             var protoID = _protoMan.Index<WeightedRandomPrototype>(source).Pick(_random);
-            
+
             var partEnt = Spawn(protoID, coords);
             if(!_containerSystem.Insert(partEnt, comp.PartStorage, transform))
             {
@@ -261,7 +272,7 @@ public sealed partial class NuclearReactorSystem : EntitySystem
 
     private void OnPartChanged(EntityUid uid, NuclearReactorComponent component, ContainerModifiedMessage args) => UpdateUI(uid, component);
 
-    private void OnCompRemove(EntityUid uid, NuclearReactorComponent comp, ref ComponentRemove args) 
+    private void OnCompRemove(EntityUid uid, NuclearReactorComponent comp, ref ComponentRemove args)
     {
         _slotsSystem.RemoveItemSlot(uid, comp.PartSlot);
         CleanUp(comp);
@@ -289,8 +300,8 @@ public sealed partial class NuclearReactorSystem : EntitySystem
             comp.ApplyPrefab = false;
         }
 
-        _appearance.SetData(uid, ReactorVisuals.Input, inlet.Air.Moles.Sum() > 20);
-        _appearance.SetData(uid, ReactorVisuals.Output, outlet.Air.Moles.Sum() > 20);
+        _appearance.SetData(uid, ReactorVisuals.Input, inlet.Air.TotalMoles > 20);
+        _appearance.SetData(uid, ReactorVisuals.Output, outlet.Air.TotalMoles > 20);
 
         var TempRads = 0;
         var ControlRods = 0;
@@ -542,7 +553,7 @@ public sealed partial class NuclearReactorSystem : EntitySystem
                 var RC = comp.ComponentGrid[x, y]!.Value.Comp;
 
                 MeltdownBadness += ((RC.Properties.Radioactivity * 2) + (RC.Properties.NeutronRadioactivity * 5) + (RC.Properties.FissileIsotopes * 10)) * (RC.Melted ? 2 : 1);
-                
+
                 if (RC.AirContents != null)
                 {
                     _atmosphereSystem.Merge(comp.AirContents, RC.AirContents ?? new());
@@ -567,10 +578,10 @@ public sealed partial class NuclearReactorSystem : EntitySystem
 
         // You did not see graphite on the roof. You're in shock. Report to medical.
         for (var i = 0; i < _random.Next(10, 30); i++)
-            _throwingSystem.TryThrow(Spawn("NuclearDebrisChunk", _transformSystem.GetMapCoordinates(uid)), _random.NextAngle().ToVec().Normalized(), _random.NextFloat(8, 16), uid);
+            _throwingSystem.TryThrow(Spawn(DebrisChunk, _transformSystem.GetMapCoordinates(uid)), _random.NextAngle().ToVec().Normalized(), _random.NextFloat(8, 16), uid);
 
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Effects/metal_break5.ogg"), uid);
-        _explosionSystem.QueueExplosion(uid, "Radioactive", Math.Max(100, MeltdownBadness * 5), 1, 5, 0, canCreateVacuum: false);
+        _explosionSystem.QueueExplosion(uid, MeltdownExplosion, Math.Max(100, MeltdownBadness * 5), 1, 5, 0, canCreateVacuum: false);
 
         var lightcomp = _lightSystem.EnsureLight(uid);
         _lightSystem.SetEnergy(uid, 0.1f, lightcomp);
@@ -788,7 +799,7 @@ public sealed partial class NuclearReactorSystem : EntitySystem
 
         comp.LastSendTemperature = comp.Temperature;
     }
-    
+
     private void UpdateTempIndicators(EntityUid uid, NuclearReactorComponent comp)
     {
         var change = false;
@@ -936,7 +947,8 @@ public sealed partial class NuclearReactorSystem : EntitySystem
 
             var item = part.Value.Owner;
             _containerSystem.Remove(item, comp.PartStorage);
-            _slotsSystem.TryInsert(uid, comp.PartSlot, item, null, suppressSound: true);
+            if (comp.PartSlot.ContainerSlot != null && _slotsSystem.CanInsert(uid, comp.PartSlot, item, null))
+                _containerSystem.Insert(item, comp.PartSlot.ContainerSlot);
 
             _adminLog.Add(LogType.Action, $"{ToPrettyString(args.Actor):actor} removed {ToPrettyString(item):item} from position {pos.Y},{pos.X} in {ToPrettyString(uid):target}");
             comp.ComponentGrid[pos.X, pos.Y] = null;
@@ -950,7 +962,7 @@ public sealed partial class NuclearReactorSystem : EntitySystem
                 return;
 
             _containerSystem.Insert(item.Value, comp.PartStorage);
-            
+
             _adminLog.Add(LogType.Action, $"{ToPrettyString(args.Actor):actor} added {ToPrettyString(item):item} to position {pos.Y},{pos.X} in {ToPrettyString(uid):target}");
 
             comp.ComponentGrid[pos.X, pos.Y] = (item.Value, reactorPart);
@@ -967,7 +979,7 @@ public sealed partial class NuclearReactorSystem : EntitySystem
             // Data is sent to a log queue to avoid spamming the admin log when adjusting values rapidly
             if(!_logQueue.TryGetValue(new(args.Actor, ent.Owner), out var value))
                 _logQueue.Add(new(args.Actor, ent.Owner), new LogData {
-                    CreationTime = _gameTiming.RealTime, 
+                    CreationTime = _gameTiming.RealTime,
                     SetControlRodInsertion = ent.Comp.ControlRodInsertion
                 });
             else
@@ -975,17 +987,17 @@ public sealed partial class NuclearReactorSystem : EntitySystem
 
         UpdateUI(ent.Owner, ent.Comp);
     }
-    
-    public static bool AdjustControlRods(NuclearReactorComponent comp, float change) { 
+
+    public static bool AdjustControlRods(NuclearReactorComponent comp, float change) {
         var newSet = Math.Clamp(comp.ControlRodInsertion + change, 0, 2);
         if (comp.ControlRodInsertion != newSet)
         {
             comp.ControlRodInsertion = newSet;
             return true;
         }
-        return false; 
+        return false;
     }
-    
+
     private void OnEjectItemMessage(EntityUid uid, NuclearReactorComponent component, ReactorEjectItemMessage args)
     {
         if (component.PartSlot.Item == null)
@@ -1039,8 +1051,16 @@ public sealed partial class NuclearReactorSystem : EntitySystem
 
     private void OnSignalReceived(EntityUid uid, NuclearReactorComponent comp, ref SignalReceivedEvent args)
     {
-        var state = SignalState.Momentary;
-        args.Data?.TryGetValue(DeviceNetworkConstants.LogicState, out state);
+        OnSignalReceived(uid, comp, args, SignalState.Momentary);
+    }
+
+    private void OnLogicSignalReceived(EntityUid uid, NuclearReactorComponent comp, ref SignalReceivedEvent<LogicStatePayload> args)
+    {
+        OnSignalReceived(uid, comp, args, args.Data.State);
+    }
+
+    private void OnSignalReceived(EntityUid uid, NuclearReactorComponent comp, SignalReceivedEvent args, SignalState state)
+    {
 
         if (args.Port == comp.ControlRodInsertPort)
             comp.InsertPortState = state;
@@ -1056,7 +1076,7 @@ public sealed partial class NuclearReactorSystem : EntitySystem
         _adminLog.Add(LogType.Action, $"{ToPrettyString(args.Trigger):trigger} set control rod insertion of {ToPrettyString(uid):target} to {logtext}");
     }
 
-    private void OnPortDisconnected(EntityUid uid, NuclearReactorComponent comp, ref PortDisconnectedEvent args)
+    private void OnPortDisconnected(EntityUid uid, NuclearReactorComponent comp, ref SinkPortDisconnectedEvent args)
     {
         if (args.Port == comp.ControlRodInsertPort)
             comp.InsertPortState = SignalState.Low;
@@ -1155,7 +1175,7 @@ public sealed partial class NuclearReactorSystem : EntitySystem
                     if (_random.Prob(0.5f) || reactorPart.Value.Comp.Melted)
                     {
                         QueueDel(item);
-                        item = Spawn("NuclearDebrisChunk", coords);
+                        item = Spawn(DebrisChunk, coords);
                     }
 
                     _throwingSystem.TryThrow(item, _random.NextAngle().ToVec().Normalized(), _random.NextFloat(8, 16), uid);

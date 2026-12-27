@@ -76,20 +76,21 @@
 					</controls:StripeBack>
 				</BoxContainer>
 			</BoxContainer>
-			
+
 			<!--Blade / Stator info-->
 			<BoxContainer Name="PartInfo" Orientation="Horizontal" VerticalExpand="True" Margin="4">
 				<PanelContainer StyleClasses="Inset" HorizontalExpand="True" Margin="4">
-					<TextureRect Name="BladeTexture" SetSize="128 128" TextureScale="2 2" HorizontalAlignment="Center" VerticalAlignment="Center"
-									 TexturePath="/Textures/_FarHorizons/Interface/FissionGenerator/gas_turbine_parts/blade.png"/>
-					
-					<BoxContainer Name="BladeInfo" Orientation="Vertical" HorizontalExpand="True" Margin="4">
+					<BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="4">
 						<Label Name="BladeInfoName" Text="{Loc 'gas-turbine-ui-blade'}" StyleClasses="LabelKeyText" HorizontalAlignment="Center" HorizontalExpand="True"/>
-						
-						<SpriteView Name="BladeEntityView" SetSize="128 128" Scale="2 2" OverrideDirection="South" Margin="15" />
+
+						<Control SetSize="128 128" HorizontalAlignment="Center" Margin="15">
+							<TextureRect Name="BladeTexture" SetSize="128 128" TextureScale="2 2"
+										 TexturePath="/Textures/_FarHorizons/Interface/FissionGenerator/gas_turbine_parts/blade.png"/>
+							<SpriteView Name="BladeEntityView" SetSize="128 128" Scale="2 2" OverrideDirection="South" />
+						</Control>
 						<BoxContainer VerticalExpand="True"/>
 
-						<GridContainer Columns="2">
+						<GridContainer Name="BladeInfo" Columns="2">
 							<Label Text="{Loc 'gas-turbine-ui-blade-integrity'}" StyleClasses="StatusFieldTitle" />
 							<Label Name="BladeInfoIntegrity" Text="100%" HorizontalAlignment="Right" HorizontalExpand="True"/>
 							<Label Text="{Loc 'gas-turbine-ui-blade-stress'}" StyleClasses="StatusFieldTitle" />
@@ -97,18 +98,19 @@
 						</GridContainer>
 					</BoxContainer>
 				</PanelContainer>
-				
+
 				<PanelContainer StyleClasses="Inset" HorizontalExpand="True" Margin="4">
-					<TextureRect Name="StatorTexture" SetSize="128 128" TextureScale="2 2" HorizontalAlignment="Center"
-								 TexturePath="/Textures/_FarHorizons/Interface/FissionGenerator/gas_turbine_parts/stator.png"/>
-					
-					<BoxContainer Name="StatorInfo" Orientation="Vertical" HorizontalExpand="True" Margin="4">
+					<BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="4">
 						<Label Name="StatorInfoName" Text="{Loc 'gas-turbine-ui-stator'}" StyleClasses="LabelKeyText" HorizontalAlignment="Center" HorizontalExpand="True"/>
-						
-						<SpriteView Name="StatorEntityView" SetSize="128 128" Scale="2 2" OverrideDirection="South" Margin="15" />
+
+						<Control SetSize="128 128" HorizontalAlignment="Center" Margin="15">
+							<TextureRect Name="StatorTexture" SetSize="128 128" TextureScale="2 2"
+										 TexturePath="/Textures/_FarHorizons/Interface/FissionGenerator/gas_turbine_parts/stator.png"/>
+							<SpriteView Name="StatorEntityView" SetSize="128 128" Scale="2 2" OverrideDirection="South" />
+						</Control>
 						<BoxContainer VerticalExpand="True"/>
 
-						<GridContainer Columns="2">
+						<GridContainer Name="StatorInfo" Columns="2">
 							<Label Text="{Loc 'gas-turbine-ui-stator-potential'}" StyleClasses="StatusFieldTitle" />
 							<Label Name="StatorInfoPotential" Text="0.0 W" HorizontalAlignment="Right" HorizontalExpand="True"/>
 							<Label Text="{Loc 'gas-turbine-ui-stator-supply'}" StyleClasses="StatusFieldTitle" />
@@ -117,7 +119,7 @@
 					</BoxContainer>
 				</PanelContainer>
 			</BoxContainer>
-			
+
 		</TabContainer>
 		<!--Footer-->
 		<BoxContainer Name="Footer" Orientation="Vertical">

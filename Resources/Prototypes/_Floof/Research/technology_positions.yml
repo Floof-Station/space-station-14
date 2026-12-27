@@ -155,7 +155,7 @@
 - type: technologyPosition
   id: AdvancedPowercells
   technology: AdvancedPowercells
-  position: 1,-6
+  position: 2,-6
   prerequisites:
   - IndustrialEngineering
 
@@ -169,9 +169,23 @@
 - type: technologyPosition
   id: IndustrialEngineering
   technology: IndustrialEngineering
-  position: 1,-5
+  position: 2,-5
   prerequisites:
   - MechanicalCompression
+
+- type: technologyPosition
+  id: NuclearPowerGeneration
+  technology: NuclearPowerGeneration
+  position: 1,-6
+  prerequisites:
+  - MechanicalCompression
+
+- type: technologyPosition
+  id: NuclearPowerRecycling
+  technology: NuclearPowerRecycling
+  position: 1,-7
+  prerequisites:
+  - NuclearPowerGeneration
 
 - type: technologyPosition
   id: PowerGeneration
@@ -195,7 +209,7 @@
 - type: technologyPosition
   id: Shuttlecraft
   technology: Shuttlecraft
-  position: 2,-4
+  position: 3,-4
   prerequisites:
   - MechanicalCompression
 
@@ -209,7 +223,7 @@
 - type: technologyPosition
   id: AdvancedToolsTechnology
   technology: AdvancedToolsTechnology
-  position: 2,-5
+  position: 3,-5
   prerequisites:
   - Shuttlecraft
 
@@ -223,7 +237,7 @@
 - type: technologyPosition
   id: BluespaceStorage
   technology: BluespaceStorage
-  position: 2,-7
+  position: 3,-7
   prerequisites:
   - AdvancedToolsTechnology
   - AdvancedPowercells
@@ -231,7 +245,7 @@
 - type: technologyPosition
   id: OptimizedMicrogalvanism
   technology: OptimizedMicrogalvanism
-  position: 2,-6
+  position: 3,-6
   prerequisites:
   - AdvancedToolsTechnology
   - AdvancedPowercells
@@ -274,7 +288,7 @@
 - type: technologyPosition
   id: ExplosiveTechnology
   technology: ExplosiveTechnology
-  position: 3,-1
+  position: 4,-1
   prerequisites:
   - SalvageWeapons
 
@@ -316,7 +330,7 @@
 - type: technologyPosition
   id: BasicShuttleArmament
   technology: BasicShuttleArmament
-  position: 3,-4
+  position: 4,-4
   prerequisites:
   - ExplosiveTechnology
   - Shuttlecraft
@@ -345,7 +359,7 @@
 - type: technologyPosition
   id: AdvancedShuttleWeapon
   technology: AdvancedShuttleWeapon
-  position: 4,-4
+  position: 5,-4
   prerequisites:
   - BasicShuttleArmament
   - Shuttlecraft
