@@ -3,7 +3,7 @@
   id: ReactorFuelRodStealCollectionObjective
   components:
   - type: NotJobRequirement
-    jobs: 
+    jobs:
       - StationEngineer
       - AtmosphericTechnician
   - type: StealCondition

@@ -25,7 +25,7 @@
   - PlasmaGlassReactorHeatExchanger
   technologyPrerequisites:
   - PowerGeneration
- 
+
 - type: technology
   id: NuclearPowerRecycling
   name: research-technology-nuclear-recycling

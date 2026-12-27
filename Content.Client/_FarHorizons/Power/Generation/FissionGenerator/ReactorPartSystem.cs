@@ -9,14 +9,14 @@ public sealed partial class ReactorPartSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SpriteSystem _sprite = default!;
-    
+
     private static readonly ProtoId<ShaderPrototype> _shaderID = "HeatDistortionFH";
     private ShaderInstance _heatShader = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-        
+
         _heatShader = _proto.Index(_shaderID).InstanceUnique();
 
         SubscribeLocalEvent<ReactorPartComponent, AppearanceChangeEvent>(OnAppearanceChange);
