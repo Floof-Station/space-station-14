@@ -266,6 +266,7 @@
       amount: 2
     - id: GeigerCounter
       amount: 2
+    - id: RadiationBlockingProjector # Far Horizons
     - id: PillCanisterPotassiumIodide
       prob: 0.75
 

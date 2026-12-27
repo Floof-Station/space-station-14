@@ -282,6 +282,7 @@
     - MechBoards
     - ShuttleBoards
     - ServiceBoardsGoob # Goobstation - Radio Host boards
+    - ReactorCircuitboards # FH edit
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - SecurityBoards
