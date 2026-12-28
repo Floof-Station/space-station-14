@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 08/23/2026 06:48:43
-  entityCount: 374
+  entityCount: 390
 maps: []
 grids:
 - 181
@@ -34,7 +34,7 @@ entities:
   - uid: 181
     components:
     - type: MetaData
-      name: NT-Reclaimer
+      name: Explorer
     - type: Transform
       parent: invalid
       pos: 2.2710133,-2.4148211
@@ -2041,12 +2041,12 @@ entities:
     - type: Transform
       pos: -2.5,1.5
       parent: 181
-  - uid: 618
+  - uid: 835
     components:
     - type: Transform
       pos: -4.5,1.5
       parent: 181
-      rot: 1.5707963267948966 rad
+      rot: 3.141592653589793 rad
 - proto: GasMixerFlipped
   entities:
   - uid: 550
@@ -2475,5 +2475,102 @@ entities:
     components:
     - type: Transform
       pos: -8.5,-2.5
+      parent: 181
+- proto: Poweredlight
+  entities:
+  - uid: 819
+    components:
+    - type: Transform
+      pos: 0.5,4.5
+      parent: 181
+      rot: 3.141592653589793 rad
+  - uid: 822
+    components:
+    - type: Transform
+      pos: 6.5,2.5
+      parent: 181
+  - uid: 823
+    components:
+    - type: Transform
+      pos: 0.5,2.5
+      parent: 181
+  - uid: 824
+    components:
+    - type: Transform
+      pos: -3.5,5.5
+      parent: 181
+      rot: 4.71238898038469 rad
+  - uid: 825
+    components:
+    - type: Transform
+      pos: -8.5,5.5
+      parent: 181
+      rot: 1.5707963267948966 rad
+  - uid: 826
+    components:
+    - type: Transform
+      pos: -4.5,-2.5
+      parent: 181
+      rot: 3.141592653589793 rad
+  - uid: 827
+    components:
+    - type: Transform
+      pos: 4.5,-2.5
+      parent: 181
+      rot: 3.141592653589793 rad
+  - uid: 828
+    components:
+    - type: Transform
+      pos: -6.5,2.5
+      parent: 181
+- proto: PoweredSmallLight
+  entities:
+  - uid: 820
+    components:
+    - type: Transform
+      pos: 3.5,5.5
+      parent: 181
+      rot: 1.5707963267948966 rad
+  - uid: 821
+    components:
+    - type: Transform
+      pos: 8.5,5.5
+      parent: 181
+      rot: 4.71238898038469 rad
+- proto: PoweredDimSmallLight
+  entities:
+  - uid: 829
+    components:
+    - type: Transform
+      pos: 0.5,-3.5
+      parent: 181
+      rot: 4.71238898038469 rad
+  - uid: 830
+    components:
+    - type: Transform
+      pos: -0.5,-3.5
+      parent: 181
+      rot: 1.5707963267948966 rad
+  - uid: 831
+    components:
+    - type: Transform
+      pos: -10.5,1.5
+      parent: 181
+  - uid: 832
+    components:
+    - type: Transform
+      pos: -10.5,0.5
+      parent: 181
+      rot: 3.141592653589793 rad
+  - uid: 833
+    components:
+    - type: Transform
+      pos: 10.5,0.5
+      parent: 181
+      rot: 3.141592653589793 rad
+  - uid: 834
+    components:
+    - type: Transform
+      pos: 10.5,1.5
       parent: 181
 ...
