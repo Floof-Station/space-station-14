@@ -27,3 +27,23 @@
   - type: Sprite
     sprite: _Floof/Structures/Wallmounts/posters.rsi
     state: poster_polly_dorms
+
+- type: entity
+  parent: PosterBase
+  id: PosterContrabandLustyExomorph
+  name: "Lusty Exomorph"
+  description: "A heretical poster depicting the titular star of an equally heretical book."
+  components:
+  - type: Sprite
+    sprite: _Floof/Structures/Wallmounts/posters.rsi
+    state: poster_lusty_exomorph
+
+- type: entity
+  parent: PosterBase
+  id: PosterContrabandBustyBackdoorExoBabes6
+  name: "Busty Backdoor Exo Babes 6"
+  description: "Get a load, or give, of these all natural Exos!"
+  components:
+  - type: Sprite
+    sprite: _Floof/Structures/Wallmounts/posters.rsi
+    state: poster_busty_backdoor_exo_babes_6
