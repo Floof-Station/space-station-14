@@ -1,0 +1,29 @@
+- type: entity
+  parent: BaseItem
+  id: BaseButtPlug
+  abstract: true
+  components:
+  - type: Item
+    size: Tiny
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 50
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 1
+  - type: StaticPrice
+    price: 50
+  - type: Tag
+    tags:
+    - ButtPlug
+
+- type: entity
+  parent: BaseButtPlug
+  id: ButtPlug
+  name: butt plug
+  description: A small black plug with a flared base.
+  components:
+  - type: Sprite
+    sprite: _Floof/Objects/Fun/Lewd/Toys/ButtPlugs/buttplug.rsi
+    state: icon
