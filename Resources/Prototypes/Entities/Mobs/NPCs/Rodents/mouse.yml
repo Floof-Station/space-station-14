@@ -129,8 +129,6 @@
     specialScreamProbability: 0.001
   - type: ReplacementAccent
     accent: mouse
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
   - type: Edible
   - type: FlavorProfile
     flavors:
