@@ -126,7 +126,9 @@
     allowedEmotes: [ 'Squeak' ]
   - type: Vocal
     emoteSounds: Mouse
-    wilhelmProbability: 0.001
+    specialScreamProbability: 0.001
+  - type: ReplacementAccent
+    accent: mouse
   - type: LeashAnchor # Floof
     kind: Intrinsic
   - type: Edible
