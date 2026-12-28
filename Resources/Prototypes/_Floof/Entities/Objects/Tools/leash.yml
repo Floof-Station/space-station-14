@@ -36,6 +36,11 @@
   parent: LeashBasic
   name: advanced leash
   components:
+  - type: Sprite
+    sprite: _Floof/Objects/Tools/leash.rsi
+    layers:
+    - state: advanced
+    scale: 0.7, 0.7
   - type: Leash
     lengthConfigs: *leashConfigs
     maxJoints: 2
@@ -50,6 +55,11 @@
   description: Powered by a miniature singularity inside the handle. Not safe for use by crewmembers.
   suffix: DEBUG, DO NOT MAP
   components:
+  - type: Sprite
+    sprite: _Floof/Objects/Tools/leash.rsi
+    layers:
+    - state: advanced
+    scale: 0.7, 0.7
   - type: Leash
     lengthConfigs: [1, 1.5, 2, 2.5, 3, 4, 5, 7.5, 10]
     maxDistance: 20
