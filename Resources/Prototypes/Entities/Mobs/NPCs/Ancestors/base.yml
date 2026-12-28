@@ -106,8 +106,6 @@
   - type: StatusIcon
     bounds: -0.5,-0.5,0.5,0.5
   - type: JobStatus # marks them as crew
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
   - type: CanHostGuardian
   - type: FactionException
   - type: NpcFactionMember

@@ -88,8 +88,6 @@
   - type: ActionGrant
     actions:
     - ActionAnimalLayEgg
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
   - type: SentienceTarget
     flavorKind: station-event-random-sentience-flavor-organic
   - type: NpcFactionMember
