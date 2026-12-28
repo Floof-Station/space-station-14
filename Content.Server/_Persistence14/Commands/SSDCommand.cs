@@ -5,9 +5,9 @@ using Robust.Shared.Console;
 namespace Content.Server._Persistence14.Commands;
 
 [AnyCommand]
-public sealed class SSDCommand : LocalizedEntityCommands
+public sealed partial class SSDCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly SSDIndicatorSystem _SSDSystem = default!;
+    [Dependency] private SSDIndicatorSystem _SSDSystem = default!;
 
     public override string Command => "ssd";
     public override string Help => "ssd";
