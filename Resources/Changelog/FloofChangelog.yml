@@ -1400,3 +1400,10 @@ Entries:
   id: 169
   time: '2026-12-27T11:44:48.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/505
+- author: Pachat-Kas
+  changes:
+    - type: Tweak
+      message: Leashes have new sprites!
+  id: 170
+  time: '2026-12-28T05:16:13.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/507
