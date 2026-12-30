@@ -143,8 +143,6 @@
       path: /Audio/Voice/Arachnid/arachnid_chitter.ogg
   - type: ReplacementAccent
     accent: crab
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -208,8 +206,6 @@
   - type: NpcFactionMember
     factions:
     - Passive
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
 
 - type: entity
   name: gorilla
@@ -292,8 +288,6 @@
       250: Dead
   - type: SentienceTarget
     flavorKind: station-event-random-sentience-flavor-organic
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
 
 - type: entity
   name: kangaroo
@@ -332,8 +326,6 @@
     templateId: kangaroo
   - type: ReplacementAccent
     accent: kangaroo
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
   - type: ToolRefinable
     refineResult:
     - id: FoodMeat
@@ -399,8 +391,6 @@
   id: MobLizard
   description: A harmless dragon.
   components:
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
   - type: MovementSpeedModifier
     baseWalkSpeed: 2
     baseSprintSpeed: 3
@@ -653,8 +643,6 @@
       reagents:
       - ReagentId: Blood
         Quantity: 100
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
 
 - type: entity
   parent: MobParrotBase
@@ -720,8 +708,6 @@
     heatDamage:
       types:
         Heat : 0.2 #per second, scales with temperature & other constants
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
 
 # TODO: Make grenade penguin voice activated like the rest of the stealth items.
 - type: entity
@@ -900,8 +886,6 @@
   - type: Tag
     tags:
     - VimPilot
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
 
 - type: entity
   name: possum
@@ -1065,8 +1049,6 @@
   - type: Tag
     tags:
     - VimPilot
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
 
 - type: entity
   abstract: true
@@ -1132,8 +1114,6 @@
   - type: MobPrice
     price: 200
   - type: MessyDrinker
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
   # TODO: Fix the sprite offset
   #- type: CreamPied
   #  sprite:
@@ -1151,8 +1131,6 @@
     understands:
     - Dog
   # Starlight-end
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
   - type: DamageStateVisuals
     states:
       Alive:
@@ -1308,8 +1286,6 @@
     refineResult:
     - id: FoodMeat
       amount: 3
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
   - type: InteractionPopup
     successChance: 0.7
     interactSuccessString: petting-success-cat
@@ -1561,8 +1537,6 @@
   - type: Tag
     tags:
     - VimPilot
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
 
 - type: entity
   name: ferret
@@ -1617,8 +1591,6 @@
   - type: Tag
     tags:
     - VimPilot
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
 
 - type: entity
   name: diona nymph

@@ -17,3 +17,5 @@
         - !type:NestedSelector
           tableId: LewdDildos
           rolls: !type:ConstantNumberSelector { value: 4 }
+        - id: ButtPlug
+          amount: 2

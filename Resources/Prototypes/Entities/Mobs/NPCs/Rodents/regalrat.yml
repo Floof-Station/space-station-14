@@ -105,8 +105,6 @@
       amount: 1
   - type: Tool
     qualities: [ Slicing ]
-  - type: LeashAnchor # Floof
-    kind: Intrinsic
   - type: MobPrice
     price: 2500 # rat wealth
   - type: NpcFactionMember
@@ -282,7 +280,7 @@
     speechVerb: SmallMob
   - type: Vocal
     emoteSounds: Mouse
-    wilhelmProbability: 0.001
+    specialScreamProbability: 0.001
   - type: Satiation
     satiations:
       Hunger:
