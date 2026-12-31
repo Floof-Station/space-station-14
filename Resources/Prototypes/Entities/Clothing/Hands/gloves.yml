@@ -319,6 +319,10 @@
   - type: Insulated
   - type: Fiber
     fiberMaterial: fibers-insulative
+  - type: DamageOnInteractProtection
+    damageProtection:
+      flatReductions:
+        Heat: 8 # can pick up to 866ºk
 
 # can't parent combat gloves since they are butcherable
 - type: entity
