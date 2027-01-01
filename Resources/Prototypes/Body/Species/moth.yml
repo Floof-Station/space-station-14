@@ -254,7 +254,7 @@
   components:
   - type: VisualOrganMarkings
     hideableLayers:
-    - enum.HumanoidVisualLayers.HeadTop
+    - HeadTop
 
 - type: entity
   parent: [ OrganBaseArmLeft, OrganMothExternal ]

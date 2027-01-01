@@ -23,7 +23,7 @@
         layers:
           - Penis
       hideableLayers:
-        - enum.HumanoidVisualLayers.Penis
+        - Penis
     - type: VisualOrgan
       layer: enum.HumanoidVisualLayers.Penis
       data:
@@ -63,7 +63,7 @@
         layers:
           - Vagina
       hideableLayers:
-        - enum.HumanoidVisualLayers.Vagina
+        - Vagina
     - type: VisualOrgan
       layer: enum.HumanoidVisualLayers.Vagina
       data:
@@ -99,7 +99,7 @@
         layers:
           - Breasts
       hideableLayers:
-        - enum.HumanoidVisualLayers.Breasts
+        - Breasts
     - type: VisualOrgan
       layer: enum.HumanoidVisualLayers.Breasts
       data:

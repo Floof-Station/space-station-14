@@ -88,6 +88,9 @@ public sealed partial class HumanoidCharacterProfileV1
     // Floof: Added consent.
     public HumanoidCharacterProfile ToV2()
     {
+        if (!IoCManager.Resolve<IPrototypeManager>().HasIndex(Species))
+            Species = HumanoidCharacterProfile.DefaultSpecies;
+
         var species = IoCManager.Resolve<IPrototypeManager>().Index(Species); // Floof - HeightWidth
         return new(Name, FlavorText, ConsentText, new(), Species, species.DefaultHeight, species.DefaultWidth, Age, Sex, GetDefaultVoice(Species, Sex), Gender, Appearance.ToV2(Species), SpawnPriority, JobPriorities, PreferenceUnavailable, AntagPreferences, TraitPreferences, Loadouts); // Floof - Genitals, HeightWidth
     }
