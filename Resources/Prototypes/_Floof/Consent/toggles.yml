@@ -7,3 +7,8 @@
   id: CanSmellLewdScents
   name: consent-toggle-can-smell-lewd-scents
   description: consent-toggle-can-smell-lewd-scents-desc
+
+- type: consentToggle
+  id: NSFWDescriptions
+  name: consent-toggle-nsfw-descriptions
+  description: consent-toggle-nsfw-descriptions-desc

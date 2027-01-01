@@ -8,9 +8,9 @@ using Content.Shared.Database;
 namespace Content.Server._Floof.Examine;
 
 
-public sealed class CustomExamineSystem : SharedCustomExamineSystem
+public sealed partial class CustomExamineSystem : SharedCustomExamineSystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogManager = default!;
+    [Dependency] private IAdminLogManager _adminLogManager = default!;
 
     public override void Initialize()
     {
