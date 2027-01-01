@@ -50,6 +50,7 @@ namespace Content.Shared.Humanoid
         TailBehind, // behind the body
         TailBehindBackpack, // over outer clothing, under the backpack
         TailOversuit, // over the backpack
+        Surgery, // over everything in the body
         // Floof Section End
 
     }

@@ -164,12 +164,18 @@
     heldPrefix: hemostat
     storedRotation: 90
 
-  # - type: entity
-  #   name: bone setter
-  #   id: BoneSetter
-  #   parent: Retractor
-  #   description: A surgical tool used for setting bones.
-  #   components:
+- type: entity # Floof - uncommented
+  name: bone setter
+  id: BoneSetter
+  parent: Retractor
+  description: A surgical tool used for setting bones.
+  components:
+  - type: Sprite # Floof
+    state: setter # Floof
+  - type: Item # Floof
+    heldPrefix: setter # Floof
+    storedRotation: 90 # Floof
+
 # Saws
 
 - type: entity

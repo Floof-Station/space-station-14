@@ -1,3 +1,4 @@
+using Content.Client._Floof.Body; // Floof
 using Content.Client.DisplacementMap;
 using Content.Shared.Body;
 using Content.Shared.DisplacementMap;
@@ -38,6 +39,9 @@ public sealed partial class VisualOrganVisualizer : VisualizerSystem<VisualOrgan
             return;
 
         ApplyVisual(bodyEnt.Value, layer, sprite, displacementProto?.Displacement);
+
+        var ev = new VisualOrganStateEvent(bodyEnt.Value); // Floof
+        RaiseLocalEvent(uid, ref ev); // Floof
     }
 
     private void ApplyVisual(Entity<SpriteComponent?> target, Enum layer, PrototypeLayerData data, DisplacementData? displacement)

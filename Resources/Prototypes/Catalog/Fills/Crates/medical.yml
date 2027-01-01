@@ -81,6 +81,8 @@
         - id: Drill
         - id: Saw
         - id: Hemostat
+        - id: BoneSetter # Floof
+        - id: BoneGel # Floof
         - id: ClothingMaskSterile
 
 - type: entity

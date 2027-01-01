@@ -1,0 +1,506 @@
+- type: !PartialOnly entity
+  id: OrganBaseTorso
+  components:
+  - type: OrganSkinLayer
+    index: 70
+    openTool: Scalpel
+    closeTool: Suture
+    maps:
+    - torso_incision
+  - type: OrganBleedersLayer
+    index: 60
+    openTool: Hemostat
+    closeTool: Suture
+    maps:
+    - torso_bleeders
+  - type: OrganSkinRetractionLayer
+    index: 50
+    openTool: Retractor
+    closeTool: Retractor
+    maps:
+    - torso_skin_retracted
+    - torso_interior
+    - torso_rib_cage
+  - type: OrganRibCageLayer
+    index: 40
+    openTool: Saw
+    closeTool: BoneGel
+    openDelay: 3
+    maps:
+    - torso_skin_retracted
+    - torso_interior
+    - torso_rib_cage_open
+  - type: SurgeryVisuals
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    layers:
+    - state: torso_interior_m
+      map: torso_interior
+      sexStateOverrides:
+        Female: torso_interior_f
+    - map: heart
+    - map: liver
+    - map: kidneys
+    - map: stomach
+    - map: appendix
+    - map: bladder
+    - map: lungs
+    - state: torso_rib_cage
+      map: torso_rib_cage
+    - state: torso_rib_cage_open
+      map: torso_rib_cage_open
+    - state: torso_skin_retracted_m
+      map: torso_skin_retracted
+      sexStateOverrides:
+        Female: torso_skin_retracted_f
+    - state: torso_bleeders
+      map: torso_bleeders
+    - state: torso_incision
+      map: torso_incision
+
+- type: !PartialOnly entity
+  id: OrganBaseHead
+  components:
+  - type: OrganSkinLayer
+    index: 70
+    openTool: Scalpel
+    closeTool: Suture
+    maps:
+    - head_incision
+  - type: OrganBleedersLayer
+    index: 60
+    openTool: Hemostat
+    closeTool: Suture
+    maps:
+    - head_bleeders
+  - type: OrganSkinRetractionLayer
+    index: 50
+    openTool: Retractor
+    closeTool: Retractor
+    maps:
+    - head_skin_retracted
+    - head_interior
+    - head_skull
+  - type: OrganSkullLayer
+    index: 40
+    openTool: Saw
+    closeTool: BoneGel
+    openDelay: 3
+    maps:
+    - head_skin_retracted
+    - head_interior
+    - head_skull_open
+  - type: SurgeryVisuals
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    layers:
+    - state: head_interior
+      map: head_interior
+    - map: brain
+    - state: head_skull
+      map: head_skull
+    - state: head_skull_open
+      map: head_skull_open
+    - state: head_skin_retracted
+      map: head_skin_retracted
+    - state: head_bleeders
+      map: head_bleeders
+    - state: head_incision
+      map: head_incision
+
+- type: !PartialOnly entity
+  id: OrganBaseArmLeft
+  components:
+  - type: OrganSkinLayer
+    index: 70
+    openTool: Scalpel
+    closeTool: Suture
+    maps:
+    - l_arm_incision
+  - type: OrganBleedersLayer
+    index: 60
+    openTool: Hemostat
+    closeTool: Suture
+    maps:
+    - l_arm_bleeders
+  - type: OrganSkinRetractionLayer
+    index: 50
+    openTool: Retractor
+    closeTool: Retractor
+    maps:
+    - l_arm_skin_retracted
+    - l_arm_interior
+  - type: SurgeryVisuals
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    layers:
+#    - state: l_arm_interior
+#      map: l_arm_interior
+    - map: bone
+#    - state: l_arm_skin_retracted
+#      map: l_arm_skin_retracted
+#    - state: l_arm_bleeders
+#      map: l_arm_bleeders
+#    - state: l_arm_incision
+#      map: l_arm_incision
+
+- type: !PartialOnly entity
+  id: OrganBaseArmRight
+  components:
+  - type: OrganSkinLayer
+    index: 70
+    openTool: Scalpel
+    closeTool: Suture
+    maps:
+    - r_arm_incision
+  - type: OrganBleedersLayer
+    index: 60
+    openTool: Hemostat
+    closeTool: Suture
+    maps:
+    - r_arm_bleeders
+  - type: OrganSkinRetractionLayer
+    index: 50
+    openTool: Retractor
+    closeTool: Retractor
+    maps:
+    - r_arm_skin_retracted
+    - r_arm_interior
+  - type: SurgeryVisuals
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    layers:
+#    - state: r_arm_interior
+#      map: r_arm_interior
+    - map: bone
+#    - state: r_arm_skin_retracted
+#      map: r_arm_skin_retracted
+#    - state: r_arm_bleeders
+#      map: r_arm_bleeders
+#    - state: r_arm_incision
+#      map: r_arm_incision
+
+- type: !PartialOnly entity
+  id: OrganBaseHandLeft
+  components:
+  - type: OrganSkinLayer
+    index: 70
+    openTool: Scalpel
+    closeTool: Suture
+    maps:
+    - l_hand_incision
+  - type: OrganBleedersLayer
+    index: 60
+    openTool: Hemostat
+    closeTool: Suture
+    maps:
+    - l_hand_bleeders
+  - type: OrganSkinRetractionLayer
+    index: 50
+    openTool: Retractor
+    closeTool: Retractor
+    maps:
+    - l_hand_skin_retracted
+    - l_hand_interior
+  - type: SurgeryVisuals
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    layers:
+#    - state: l_hand_interior
+#      map: l_hand_interior
+    - map: bone
+#    - state: l_hand_skin_retracted
+#      map: l_hand_skin_retracted
+#    - state: l_hand_bleeders
+#      map: l_hand_bleeders
+#    - state: l_hand_incision
+#      map: l_hand_incision
+
+- type: !PartialOnly entity
+  id: OrganBaseHandRight
+  components:
+  - type: OrganSkinLayer
+    index: 70
+    openTool: Scalpel
+    closeTool: Suture
+    maps:
+    - r_hand_incision
+  - type: OrganBleedersLayer
+    index: 60
+    openTool: Hemostat
+    closeTool: Suture
+    maps:
+    - r_hand_bleeders
+  - type: OrganSkinRetractionLayer
+    index: 50
+    openTool: Retractor
+    closeTool: Retractor
+    maps:
+    - r_hand_skin_retracted
+    - r_hand_interior
+  - type: SurgeryVisuals
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    layers:
+#    - state: r_hand_interior
+#      map: r_hand_interior
+    - map: bone
+#    - state: r_hand_skin_retracted
+#      map: r_hand_skin_retracted
+#    - state: r_hand_bleeders
+#      map: r_hand_bleeders
+#    - state: r_hand_incision
+#      map: r_hand_incision
+
+- type: !PartialOnly entity
+  id: OrganBaseLegLeft
+  components:
+  - type: OrganSkinLayer
+    index: 70
+    openTool: Scalpel
+    closeTool: Suture
+    maps:
+    - l_leg_incision
+  - type: OrganBleedersLayer
+    index: 60
+    openTool: Hemostat
+    closeTool: Suture
+    maps:
+    - l_leg_bleeders
+  - type: OrganSkinRetractionLayer
+    index: 50
+    openTool: Retractor
+    closeTool: Retractor
+    maps:
+    - l_leg_skin_retracted
+    - l_leg_interior
+  - type: SurgeryVisuals
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    layers:
+#    - state: l_leg_interior
+#      map: l_leg_interior
+    - map: bone
+#    - state: l_leg_skin_retracted
+#      map: l_leg_skin_retracted
+#    - state: l_leg_bleeders
+#      map: l_leg_bleeders
+#    - state: l_leg_incision
+#      map: l_leg_incision
+
+- type: !PartialOnly entity
+  id: OrganBaseLegRight
+  components:
+  - type: OrganSkinLayer
+    index: 70
+    openTool: Scalpel
+    closeTool: Suture
+    maps:
+    - r_leg_incision
+  - type: OrganBleedersLayer
+    index: 60
+    openTool: Hemostat
+    closeTool: Suture
+    maps:
+    - r_leg_bleeders
+  - type: OrganSkinRetractionLayer
+    index: 50
+    openTool: Retractor
+    closeTool: Retractor
+    maps:
+    - r_leg_skin_retracted
+    - r_leg_interior
+  - type: SurgeryVisuals
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    layers:
+#    - state: r_leg_interior
+#      map: r_leg_interior
+    - map: bone
+#    - state: r_leg_skin_retracted
+#      map: r_leg_skin_retracted
+#    - state: r_leg_bleeders
+#      map: r_leg_bleeders
+#    - state: r_leg_incision
+#      map: r_leg_incision
+
+- type: !PartialOnly entity
+  id: OrganBaseFootLeft
+  components:
+  - type: OrganSkinLayer
+    index: 70
+    openTool: Scalpel
+    closeTool: Suture
+    maps:
+    - l_foot_incision
+  - type: OrganBleedersLayer
+    index: 60
+    openTool: Hemostat
+    closeTool: Suture
+    maps:
+    - l_foot_bleeders
+  - type: OrganSkinRetractionLayer
+    index: 50
+    openTool: Retractor
+    closeTool: Retractor
+    maps:
+    - l_foot_skin_retracted
+    - l_foot_interior
+  - type: SurgeryVisuals
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    layers:
+#    - state: l_foot_interior
+#      map: l_foot_interior
+    - map: bone
+#    - state: l_foot_skin_retracted
+#      map: l_foot_skin_retracted
+#    - state: l_foot_bleeders
+#      map: l_foot_bleeders
+#    - state: l_foot_incision
+#      map: l_foot_incision
+
+- type: !PartialOnly entity
+  id: OrganBaseFootRight
+  components:
+  - type: OrganSkinLayer
+    index: 70
+    openTool: Scalpel
+    closeTool: Suture
+    maps:
+    - r_foot_incision
+  - type: OrganBleedersLayer
+    index: 60
+    openTool: Hemostat
+    closeTool: Suture
+    maps:
+    - r_foot_bleeders
+  - type: OrganSkinRetractionLayer
+    index: 50
+    openTool: Retractor
+    closeTool: Retractor
+    maps:
+    - r_foot_skin_retracted
+    - r_foot_interior
+  - type: SurgeryVisuals
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    layers:
+#    - state: r_foot_interior
+#      map: r_foot_interior
+    - map: bone
+#    - state: r_foot_skin_retracted
+#      map: r_foot_skin_retracted
+#    - state: r_foot_bleeders
+#      map: r_foot_bleeders
+#    - state: r_foot_incision
+#      map: r_foot_incision
+
+- type: !PartialOnly entity
+  id: OrganBaseBrain
+  components:
+  - type: SurgeryOrgan
+    index: 30
+    map: brain
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    state: brain
+  - type: OrganDissectionLayer
+    index: 30
+    openTool: Scalpel
+    closeTool: Suture
+  - type: OrganVesselsLayer
+    index: 20
+    openTool: Hemostat
+    closeTool: Hemostat
+
+- type: !PartialOnly entity
+  id: OrganBaseHeart
+  components:
+  - type: SurgeryOrgan
+    index: 30
+    map: heart
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    state: heart
+  - type: OrganDissectionLayer
+    index: 30
+    openTool: Scalpel
+    closeTool: Suture
+  - type: OrganVesselsLayer
+    index: 20
+    openTool: Hemostat
+    closeTool: Hemostat
+
+- type: !PartialOnly entity
+  id: OrganBaseLungs
+  components:
+  - type: SurgeryOrgan
+    index: 30
+    map: lungs
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    state: lungs
+  - type: OrganDissectionLayer
+    index: 30
+    openTool: Scalpel
+    closeTool: Suture
+  - type: OrganVesselsLayer
+    index: 20
+    openTool: Hemostat
+    closeTool: Hemostat
+
+- type: !PartialOnly entity
+  id: OrganBaseLiver
+  components:
+  - type: SurgeryOrgan
+    index: 45
+    map: liver
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    state: liver
+  - type: OrganDissectionLayer
+    index: 30
+    openTool: Scalpel
+    closeTool: Suture
+  - type: OrganVesselsLayer
+    index: 20
+    openTool: Hemostat
+    closeTool: Hemostat
+
+- type: !PartialOnly entity
+  id: OrganBaseKidneys
+  components:
+  - type: SurgeryOrgan
+    index: 45
+    map: kidneys
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    state: kidneys
+  - type: OrganDissectionLayer
+    index: 30
+    openTool: Scalpel
+    closeTool: Suture
+  - type: OrganVesselsLayer
+    index: 20
+    openTool: Hemostat
+    closeTool: Hemostat
+
+- type: !PartialOnly entity
+  id: OrganBaseStomach
+  components:
+  - type: SurgeryOrgan
+    index: 45
+    map: stomach
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    state: stomach
+  - type: OrganDissectionLayer
+    index: 30
+    openTool: Scalpel
+    closeTool: Suture
+  - type: OrganVesselsLayer
+    index: 20
+    openTool: Hemostat
+    closeTool: Hemostat
+
+- type: !PartialOnly entity
+  id: OrganBaseAppendix
+  components:
+  - type: SurgeryOrgan
+    index: 45
+    map: appendix
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    state: appendix
+  - type: OrganDissectionLayer
+    index: 30
+    openTool: Scalpel
+    closeTool: Suture
+  - type: OrganVesselsLayer
+    index: 20
+    openTool: Hemostat
+    closeTool: Hemostat
