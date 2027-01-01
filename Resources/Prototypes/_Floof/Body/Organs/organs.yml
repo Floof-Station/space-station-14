@@ -127,6 +127,19 @@
     sprite: _Floof/Mobs/Species/Generic/bladder.rsi
     layers:
     - state: bladder
+  - type: SurgeryOrgan
+    index: 45
+    map: bladder
+    sprite: _Floof/Mobs/Surgery/base.rsi
+    state: bladder
+  - type: OrganDissectionLayer
+    index: 30
+    openTool: Scalpel
+    closeTool: Suture
+  - type: OrganVesselsLayer
+    index: 20
+    openTool: Hemostat
+    closeTool: Hemostat
   - type: ProducerGenital
     solutionId: bladder
   - type: BodyFluidProducer

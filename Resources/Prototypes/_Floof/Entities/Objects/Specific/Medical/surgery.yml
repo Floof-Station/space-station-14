@@ -1,0 +1,14 @@
+- type: entity
+  parent: BaseToolSurgery
+  id: BoneGel
+  name: bottle of bone gel
+  description: A container for bone gel that often needs to be refilled from a specialized machine.
+  components:
+  - type: Sprite
+    sprite: _Floof/Objects/Specific/Medical/Surgery/bone-gel.rsi
+    state: bone-gel
+  - type: Item
+    sprite: _Floof/Objects/Specific/Medical/Surgery/bone-gel.rsi
+  - type: SurgeryTool
+    kinds:
+    - BoneGel

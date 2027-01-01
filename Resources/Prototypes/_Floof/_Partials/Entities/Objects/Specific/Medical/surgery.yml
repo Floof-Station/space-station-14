@@ -1,0 +1,84 @@
+- type: !PartialOnly entity
+  id: Scalpel
+  components:
+  - type: SurgeryTool
+    kinds:
+    - Scalpel
+
+- type: !PartialOnly entity
+  id: ScalpelShiv
+  components:
+  - type: SurgeryTool
+    speed: 0.5
+
+- type: !PartialOnly entity
+  id: ScalpelAdvanced
+  components:
+  - type: SurgeryTool
+    speed: 1.5
+
+- type: !PartialOnly entity
+  id: ScalpelLaser
+  components:
+  - type: SurgeryTool
+    speed: 1.5
+
+- type: !PartialOnly entity
+  id: Hemostat
+  components:
+  - type: SurgeryTool
+    kinds:
+    - Hemostat
+
+- type: !PartialOnly entity
+  id: Retractor
+  components:
+  - type: SurgeryTool
+    kinds:
+    - Retractor
+
+- type: !PartialOnly entity
+  id: BoneSetter
+  components:
+  - type: SurgeryTool
+    kinds:
+    - BoneSetter
+
+- type: !PartialOnly entity
+  id: Saw
+  components:
+  - type: SurgeryTool
+    kinds:
+    - Saw
+
+- type: !PartialOnly entity
+  id: SawImprov
+  components:
+  - type: SurgeryTool
+    speed: 0.5
+
+- type: !PartialOnly entity
+  id: SawElectric
+  components:
+  - type: SurgeryTool
+    speed: 1.5
+
+- type: !PartialOnly entity
+  id: SawAdvanced
+  components:
+  - type: SurgeryTool
+    speed: 2
+
+- type: !PartialOnly entity
+  id: Cautery
+  components:
+  - type: SurgeryTool
+    kinds:
+    - Cautery
+
+- type: !PartialOnly entity
+  id: MedicatedSuture
+  components:
+  - type: SurgeryTool
+    kinds:
+    - Suture

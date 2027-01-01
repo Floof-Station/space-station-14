@@ -1,0 +1,147 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Made for Floof Station, colors based on Mobs/Species/Human/organs.rsi",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "torso_interior_m",
+            "directions": 4
+        },
+        {
+            "name": "torso_interior_f",
+            "directions": 4
+        },
+        {
+            "name": "torso_skin_retracted_m",
+            "directions": 4
+        },
+        {
+            "name": "torso_skin_retracted_f",
+            "directions": 4
+        },
+        {
+            "name": "lungs",
+            "directions": 4,
+            "delays": [
+                [
+                    0.8,
+                    1.0,
+                    0.8,
+                    1.0
+                ],
+                [
+                    0.8,
+                    1.0,
+                    0.8,
+                    1.0
+                ],
+                [
+                    0.8,
+                    1.0,
+                    0.8,
+                    1.0
+                ],
+                [
+                    0.8,
+                    1.0,
+                    0.8,
+                    1.0
+                ]
+            ]
+        },
+        {
+            "name": "heart",
+            "directions": 4,
+            "delays": [
+                [
+                    0.6,
+                    0.12,
+                    0.18
+                ],
+                [
+                    0.6,
+                    0.12,
+                    0.18
+                ],
+                [
+                    0.6,
+                    0.12,
+                    0.18
+                ],
+                [
+                    0.6,
+                    0.12,
+                    0.18
+                ]
+            ]
+        },
+        {
+            "name": "liver",
+            "directions": 4
+        },
+        {
+            "name": "stomach",
+            "directions": 4
+        },
+        {
+            "name": "kidneys",
+            "directions": 4
+        },
+        {
+            "name": "appendix",
+            "directions": 4
+        },
+        {
+            "name": "bladder",
+            "directions": 4
+        },
+        {
+            "name": "torso_incision",
+            "directions": 4
+        },
+        {
+            "name": "torso_bleeders",
+            "directions": 4
+        },
+        {
+            "name": "torso_rib_cage_open",
+            "directions": 4
+        },
+        {
+            "name": "torso_rib_cage",
+            "directions": 4
+        },
+        {
+            "name": "head_interior",
+            "directions": 4
+        },
+        {
+            "name": "brain",
+            "directions": 4
+        },
+        {
+            "name": "head_skull",
+            "directions": 4
+        },
+        {
+            "name": "head_skull_open",
+            "directions": 4
+        },
+        {
+            "name": "head_skin_retracted",
+            "directions": 4
+        },
+        {
+            "name": "head_bleeders",
+            "directions": 4
+        },
+        {
+            "name": "head_incision",
+            "directions": 4
+        }
+    ]
+}

@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Client._Floof.Body; // Floof
 using Content.Client.DisplacementMap;
 using Content.Shared.Body;
 using Content.Shared.CCVar;
@@ -68,6 +69,9 @@ public sealed partial class VisualBodySystem : SharedVisualBodySystem
 
         RemoveVisual(ent, body);
         ApplyVisual(ent, body);
+
+        var ev = new VisualOrganStateEvent(body); // Floof
+        RaiseLocalEvent(ent, ref ev); // Floof
     }
 
     private void ApplyVisual(Entity<VisualOrganComponent> ent, EntityUid target)

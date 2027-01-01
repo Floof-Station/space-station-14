@@ -1,0 +1,7 @@
+- type: shader
+  id: SurgeryOutline
+  kind: source
+  path: "/Textures/_Floof/Shaders/outline_only.swsl"
+  params:
+    outline_color: "#00FF0080"
+    outline_fullbright: true
