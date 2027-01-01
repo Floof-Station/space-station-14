@@ -349,7 +349,7 @@ public abstract partial class SharedStaminaSystem : EntitySystem
         EntityUid? source = null, EntityUid? with = null, bool visual = true, SoundSpecifier? sound = null, bool ignoreResist = false,
         bool? allowsSlowdown = true) // EE - Harpy Flight
     {
-        value = ApplyStaminaDamage(uid, value, component, visual, sound, ignoreResist);
+        value = ApplyStaminaDamage(uid, value, component, visual, sound, ignoreResist, allowsSlowdown); // EE - Harpy Flight
         if (value <= 0)
             return;
 
@@ -369,7 +369,8 @@ public abstract partial class SharedStaminaSystem : EntitySystem
     /// </summary>
     /// <returns>The stamina damage dealt after resistances, or 0 if none was.</returns>
     public float ApplyStaminaDamage(EntityUid uid, float value, StaminaComponent? component = null,
-        bool visual = true, SoundSpecifier? sound = null, bool ignoreResist = false)
+        bool visual = true, SoundSpecifier? sound = null, bool ignoreResist = false,
+        bool? allowsSlowdown = true) // EE - Harpy Flight
     {
         if (!Resolve(uid, ref component, false))
             return 0f;
