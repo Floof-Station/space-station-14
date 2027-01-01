@@ -21,3 +21,5 @@ consent-toggle-watersports = Watersports
 consent-toggle-watersports-desc = Peeing into containers and other urine play.
 consent-toggle-can-smell-lewd-scents = Smell NSFW Scents
 consent-toggle-can-smell-lewd-scents-desc = Turn this on to smell scents that are flagged as NSFW.
+consent-toggle-nsfw-descriptions = Show NSFW Descriptions
+consent-toggle-nsfw-descriptions-desc = Toggle this on to see dynamic player descriptions that may contain NSFW/ERP content.
