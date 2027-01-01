@@ -157,28 +157,43 @@ public sealed partial class VisualOrganMarkingsVisualizer : VisualizerSystem<Vis
         DisplacementData? displacement = null
     )
     {
+        // Floof Section - marking layering
+        var drawLayer = markingProto.GetSpriteLayer(markingLayer);
+        var ownLayer = drawLayer == markingProto.BodyPart;
         if (!markingProto.Sprites.TryGetValue(markingLayer, out var layerData)
-            || !SpriteSystem.TryGetLayer(target.AsNullable(), baseLayerIndex, out var baseLayer, true))
+            || !SpriteSystem.LayerMapTryGet(target.AsNullable(), markingProto.BodyPart, out var bodyPartIndex, true)
+            || !SpriteSystem.TryGetLayer(target.AsNullable(), bodyPartIndex, out var baseLayer, true)
+            || !SpriteSystem.LayerMapTryGet(target.AsNullable(), drawLayer, out baseLayerIndex, true))
         {
             return;
         }
 
+        // Keep the marking's sprite order among the sprites sharing its draw layer
+        var slot = 0;
+        for (var i = 0; i < markingLayer; i++)
+        {
+            if (markingProto.GetSpriteLayer(i) == drawLayer)
+                slot++;
+        }
+
         // - The +1 ensures that marking layers are added on top of the base organ.
-        var spriteLayerIndex = baseLayerIndex + markingLayer + 1;
+        var spriteLayerIndex = baseLayerIndex + slot + 1;
+        var displacementOffset = ownLayer ? numDisplacements : 0;
+        // Floof Section End
 
         // Add the marking layer to the target entity, if the target doesn't have it yet
         var spriteLayer = EnsureTargetLayer(
             target.AsNullable(),
             markingProto,
             layerData,
-            newLayerIndex: spriteLayerIndex + numDisplacements,
+            newLayerIndex: spriteLayerIndex + displacementOffset, // Floof - marking layering
             visible: baseLayer.Visible
         );
 
-        UpdateLayerColor(target.AsNullable(), markingConfig, markingLayer, spriteLayer);
+        UpdateLayerColor(target.AsNullable(), markingConfig, markingProto.GetColorSource(markingLayer), spriteLayer); // Floof - marking layering
 
         // Apply displacements
-        if (displacement != null && markingProto.CanBeDisplaced)
+        if (displacement != null && markingProto.CanBeDisplaced && ownLayer) // Floof - marking layering
         {
             var layerId = layerData.GetLayerID(markingProto.ID);
             var spriteTarget = (target.Owner, target.Comp);
@@ -200,7 +215,7 @@ public sealed partial class VisualOrganMarkingsVisualizer : VisualizerSystem<Vis
         if (layerData.Shader != null)
         {
             // TODO: fix this when LayerSetShader is moved out of component
-            target.Comp.LayerSetShader(spriteLayerIndex + numDisplacements, layerData.Shader);
+            target.Comp.LayerSetShader(spriteLayerIndex + displacementOffset, layerData.Shader); // Floof - marking layering
         }
     }
 

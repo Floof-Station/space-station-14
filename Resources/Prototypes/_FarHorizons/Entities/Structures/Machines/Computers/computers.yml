@@ -1,0 +1,77 @@
+- type: entity
+  parent: BaseComputerAiAccess
+  id: NuclearReactorMonitor
+  name: Nuclear Reactor Monitor
+  description: A device that monitors the state of a connected nuclear reactor.
+  components:
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#c9c042"
+  - type: ComputerVisuals
+    stateScreen: power_monitor
+    stateKeys: power_key
+  - type: NuclearReactorMonitor
+  - type: ActivatableUI
+    key: enum.NuclearReactorUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.NuclearReactorUiKey.Key:
+        type: NuclearReactorBoundUserInterface
+  - type: AccessReader # You got a permit for that meltdown?
+    access: [["Engineering"]]
+  - type: Lock
+    unlockOnClick: false
+  - type: DeviceList
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+  - type: DeviceLinkSink
+    ports:
+      - NuclearReactorDataReceiver
+  - type: Computer
+    board: NuclearReactorMonitorComputerCircuitboard
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      pai_slot: !type:ContainerSlot {}
+
+- type: entity
+  parent: BaseComputerAiAccess
+  id: GasTurbineMonitor
+  name: Gas Turbine Monitor
+  description: A device that monitors the state of a connected gas turbine.
+  components:
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#c9c042"
+  - type: ComputerVisuals
+    stateScreen: turbinecomp
+    stateKeys: power_key
+  - type: GasTurbineMonitor
+  - type: ActivatableUI
+    key: enum.GasTurbineUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.GasTurbineUiKey.Key:
+        type: GasTurbineBoundUserInterface
+  - type: AccessReader # Keeps some random tider from blowing up the turbine
+    access: [["Engineering"]]
+  - type: Lock
+    unlockOnClick: false
+  - type: DeviceList
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+  - type: DeviceLinkSink
+    ports:
+      - GasTurbineDataReceiver
+  - type: Computer
+    board: GasTurbineMonitorComputerCircuitboard
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      pai_slot: !type:ContainerSlot {}

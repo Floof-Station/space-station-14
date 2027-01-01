@@ -5,6 +5,14 @@
   name: space carp
   description: It's a space carp.
   components:
+  # Starlight-start: Languages
+    - type: LanguageSpeaker
+    - type: LanguageKnowledge
+      speaks:
+      - Carptongue
+      understands:
+      - Carptongue
+  # Starlight-end
     - type: InputMover
     - type: MobMover
     - type: HTN
