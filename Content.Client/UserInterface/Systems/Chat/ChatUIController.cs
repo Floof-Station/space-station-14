@@ -710,7 +710,7 @@ public sealed partial class ChatUIController : UIController
     public void UpdateSelectedChannel(ChatBox box)
     {
         // var (prefixChannel, _, radioChannel) = SplitInputContents(box.ChatInput.Input.Text.ToLower());
-        var (prefixChannel, _, radioChannel) = SplitInputContents(Rope.Collapse(box.ChatInput.Input.TextRope).ToLower()); 
+        var (prefixChannel, _, radioChannel) = SplitInputContents(Rope.Collapse(box.ChatInput.Input.TextRope).ToLower());
         // Wayfarer - Multiline chatbox
 
         if (prefixChannel == ChatSelectChannel.None)
@@ -799,7 +799,7 @@ public sealed partial class ChatUIController : UIController
             return;
 
         // var msg = chatBox.ChatInput.Input.Text.TrimEnd();
-        var msg = Rope.Collapse(chatBox.ChatInput.Input.TextRope).TrimEnd(); 
+        var msg = Rope.Collapse(chatBox.ChatInput.Input.TextRope).TrimEnd();
         // Wayfarer - Multiline chatbox
         // Don't send on OOC/LOOC obviously!
 
