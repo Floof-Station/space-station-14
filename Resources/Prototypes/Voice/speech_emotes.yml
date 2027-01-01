@@ -496,15 +496,27 @@
   id: Weh
   name: chat-emote-name-weh
   category: Vocal
+  available: false # Floof
   icon: Interface/Emotes/weh.png
   chatMessages: ["chat-emote-msg-weh"]
+  # Floof Section - wheel emote
+  chatTriggers:
+  - weh
+  - wehs
+  # Floof Section End
 
 - type: emote
   id: Hew
   name: chat-emote-name-hew
   category: Vocal
+  available: false # Floof
   icon: Interface/Emotes/hew.png
   chatMessages: ["chat-emote-msg-hew"]
+  # Floof Section - wheel emote
+  chatTriggers:
+  - hew
+  - hews
+  # Floof Section End
 
 - type: emote
   id: Chirp
