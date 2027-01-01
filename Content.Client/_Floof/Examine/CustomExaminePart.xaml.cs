@@ -59,6 +59,7 @@ public sealed partial class CustomExaminePart : Control
 
     protected override void EnteredTree()
     {
+        base.EnteredTree();
         TitleLabel.Text = Title;
     }
 
