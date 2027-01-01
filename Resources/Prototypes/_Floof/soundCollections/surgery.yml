@@ -1,0 +1,17 @@
+- type: soundCollection
+  id: SurgeryScalpel
+  files:
+  - /Audio/_Shitmed/Medical/Surgery/scalpel1.ogg
+  - /Audio/_Shitmed/Medical/Surgery/scalpel2.ogg
+
+- type: soundCollection
+  id: SurgeryRetractor
+  files:
+  - /Audio/_Shitmed/Medical/Surgery/retractor1.ogg
+  - /Audio/_Shitmed/Medical/Surgery/retractor2.ogg
+
+- type: soundCollection
+  id: SurgeryCautery
+  files:
+  - /Audio/_Shitmed/Medical/Surgery/cautery1.ogg
+  - /Audio/_Shitmed/Medical/Surgery/cautery2.ogg

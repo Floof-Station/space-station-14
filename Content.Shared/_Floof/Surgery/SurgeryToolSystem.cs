@@ -4,11 +4,13 @@ using Content.Shared.Body;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Stacks;
+using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared._Floof.Surgery;
 
 public sealed partial class SurgeryToolSystem : EntitySystem
 {
+    [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedStackSystem _stack = default!;
@@ -64,6 +66,8 @@ public sealed partial class SurgeryToolSystem : EntitySystem
 
         var changed = new OrganLayerChangedEvent();
         RaiseLocalEvent(ent, ref changed);
+
+        _audio.PlayPredicted(surgeryTool.Sound, ent, args.User);
 
         if (TryComp<StackComponent>(args.Used, out var stack))
             _stack.TryUse((args.Used.Value, stack), 1);

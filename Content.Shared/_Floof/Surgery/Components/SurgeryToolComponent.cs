@@ -1,3 +1,4 @@
+using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
 
@@ -11,6 +12,9 @@ public sealed partial class SurgeryToolComponent : Component
 
     [DataField, AutoNetworkedField]
     public float Speed = 1f;
+
+    [DataField]
+    public SoundSpecifier? Sound;
 }
 
 [Serializable, NetSerializable]
