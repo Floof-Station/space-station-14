@@ -1437,3 +1437,12 @@ Entries:
   id: 174
   time: '2027-01-01T08:28:54.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/519
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: >-
+        Ported custom examine texts, set your own public and subtle examine
+        lines!
+  id: 175
+  time: '2027-01-01T09:03:15.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/520
