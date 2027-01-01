@@ -1,0 +1,161 @@
+- type: !PartialOnly entity
+  id: BorgChassisSelectable
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobBaseAncestor
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobChicken
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobCow
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobDuckMallard
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobGoat
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobPig
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobSheepBase
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobHamster
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobMouse
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobRatKing
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobCrab
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobGoose
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobGorilla
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobKangaroo
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobLizard
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobParrotBase
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobPenguin
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobPossum
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobFox
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobCorgiBase
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobCat
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobSloth
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobFerret
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: BaseMobCarp
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobSiliconBase
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
+
+- type: !PartialOnly entity
+  id: MobXeno
+  components:
+  - type: LeashAnchor
+    kind: Intrinsic
