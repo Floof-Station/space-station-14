@@ -90,4 +90,3 @@ public sealed partial class CustomExaminePart : Control
             LastUpdate = _lastUpdated
         };
 }
-

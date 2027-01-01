@@ -28,4 +28,3 @@ public sealed partial class CustomExamineSettingsWindow : FancyWindow
         Subtle.SetData(subtleData, force);
     }
 }
-
