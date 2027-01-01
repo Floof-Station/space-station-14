@@ -309,24 +309,25 @@
   - growling
 
 #vox
-- type: emote
-  id: Caw
-  name: chat-emote-name-caw
-  category: Vocal
-  icon: Interface/Emotes/caw.png
-  available: false
-  whitelist:
-    components:
-    - Vocal
-  blacklist:
-    tags:
-    - SiliconEmotes
-  chatMessages: [chat-emote-msg-caw]
-  chatTriggers:
-  - caw
-  - caws
-  - cawed
-  - cawing
+# Floof - Caw is defined in _Floof/Voice/speech_emotes.yml
+# - type: emote
+#   id: Caw
+#   name: chat-emote-name-caw
+#   category: Vocal
+#   icon: Interface/Emotes/caw.png
+#   available: false
+#   whitelist:
+#     components:
+#     - Vocal
+#   blacklist:
+#     tags:
+#     - SiliconEmotes
+#   chatMessages: [chat-emote-msg-caw]
+#   chatTriggers:
+#   - caw
+#   - caws
+#   - cawed
+#   - cawing
 
 # hand emotes
 - type: emote
@@ -495,15 +496,27 @@
   id: Weh
   name: chat-emote-name-weh
   category: Vocal
+  available: false # Floof
   icon: Interface/Emotes/weh.png
   chatMessages: ["chat-emote-msg-weh"]
+  # Floof Section - wheel emote
+  chatTriggers:
+  - weh
+  - wehs
+  # Floof Section End
 
 - type: emote
   id: Hew
   name: chat-emote-name-hew
   category: Vocal
+  available: false # Floof
   icon: Interface/Emotes/hew.png
   chatMessages: ["chat-emote-msg-hew"]
+  # Floof Section - wheel emote
+  chatTriggers:
+  - hew
+  - hews
+  # Floof Section End
 
 - type: emote
   id: Chirp

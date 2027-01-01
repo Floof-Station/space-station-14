@@ -415,9 +415,9 @@ ClothingBeltSuspenders: ClothingBeltSuspendersRed
 ClothingNeckShockCollar: ClothingBackpackElectropack
 
 # 2024-08-22
-ComputerShuttleSalvage: null
-SalvageShuttleConsoleCircuitboard: null
-SalvageShuttleCircuitboardStealObjective: null
+#ComputerShuttleSalvage: null #Floofstation - deltav set the migration to null but since we want this we will comment it out
+#SalvageShuttleConsoleCircuitboard: null #Floofstation - deltav set the migration to null but since we want this we will comment it out
+#SalvageShuttleCircuitboardStealObjective: null #Floofstation - deltav set the migration to null but since we want this we will comment it out
 
 # 2024-08-28
 ClothingBackpackDuffelSyndicateCostumeCentcom: null
@@ -557,8 +557,8 @@ WeaponSubMachineGunVectorRubber: null
 WallShuttleInterior: WallShuttle
 
 # 2025-02-18
-PosterContrabandLustyExomorph: PosterContrabandRealExomorph
-PosterContrabandBustyBackdoorExoBabes6: PosterContrabandRouny
+#PosterContrabandLustyExomorph: PosterContrabandRealExomorph # Floof - lusty posters are back
+#PosterContrabandBustyBackdoorExoBabes6: PosterContrabandRouny # Floof - lusty posters are back
 
 # 2025-02-20
 MagazineBoxAntiMaterielBig: null
@@ -770,6 +770,17 @@ SpawnPointBoxer: null
 FigureSpawner: MechFigurineSpawner50
 ToySpawner: PlushieSpawner50
 SpacemenFigureSpawner: SpacemenFigurineSpawner90
+
+# Moffstation - 2025-12-09
+CardBoxBlack: PlayingCardDeckBoxBlack
+CardDeckBlack: PlayingCardDeckBlack
+CardBoxNanotrasen: PlayingCardDeckBoxNanotrasen
+CardDeckNanotrasen: PlayingCardDeckNanotrasen
+CardBoxSyndicate: PlayingCardDeckBoxSyndicate
+CardDeckSyndicate: PlayingCardDeckSyndicate
+CardBoxNuno: NunoCardDeckBox
+CardDeckNuno: NunoCardDeck
+
 
 # 2026-01-07
 HandheldHealthAnalyzerUnpowered: HandheldHealthAnalyzer
