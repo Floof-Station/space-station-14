@@ -4,6 +4,8 @@
   - type: SurgeryTool
     kinds:
     - Scalpel
+    sound:
+      collection: SurgeryScalpel
 
 - type: !PartialOnly entity
   id: ScalpelShiv
@@ -29,6 +31,8 @@
   - type: SurgeryTool
     kinds:
     - Hemostat
+    sound:
+      path: /Audio/_Shitmed/Medical/Surgery/hemostat1.ogg
 
 - type: !PartialOnly entity
   id: Retractor
@@ -36,6 +40,8 @@
   - type: SurgeryTool
     kinds:
     - Retractor
+    sound:
+      collection: SurgeryRetractor
 
 - type: !PartialOnly entity
   id: BoneSetter
@@ -43,6 +49,8 @@
   - type: SurgeryTool
     kinds:
     - BoneSetter
+    sound:
+      path: /Audio/_Shitmed/Medical/Surgery/bone_setter.ogg
 
 - type: !PartialOnly entity
   id: Saw
@@ -50,6 +58,8 @@
   - type: SurgeryTool
     kinds:
     - Saw
+    sound:
+      path: /Audio/_Shitmed/Medical/Surgery/bone_saw.ogg
 
 - type: !PartialOnly entity
   id: SawImprov
@@ -75,6 +85,8 @@
   - type: SurgeryTool
     kinds:
     - Cautery
+    sound:
+      collection: SurgeryCautery
 
 - type: !PartialOnly entity
   id: MedicatedSuture
