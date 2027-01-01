@@ -208,6 +208,8 @@
     guides:
     - APE
   - type: Gun
+    minAngle: 0
+    maxAngle: 0
     projectileSpeed: 10
     burstCooldown: 1.4
     burstFireRate: 0.5
@@ -279,8 +281,8 @@
     powerLoad: 1500
   - type: ExtensionCableReceiver
   - type: AmbientSound
-    range: 5
-    volume: -6
+    range: 3
+    volume: -10
     sound:
       path: /Audio/Ambience/Objects/anomaly_generator.ogg
   - type: Physics

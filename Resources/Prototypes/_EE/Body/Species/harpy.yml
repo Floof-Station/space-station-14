@@ -116,7 +116,7 @@
     - SolCommon
   # Starlight-end
   - type: Speech
-    allowedEmotes: ['Growl', 'Chirp', 'CatMeow', 'CatHisses', 'MonkeyScreeches', 'RobotBeep', 'Chitter', 'Squeak' ]
+    allowedEmotes: ['Growl', 'Chirp', 'CatMeow', 'CatHisses', 'MonkeyScreeches', 'RobotBeep', 'Chitter', 'Squeak', 'Caw', 'Hoot', 'Purr', 'Mew', 'Rev', 'Bang', 'Pew', 'Ring', 'Whine' ] # Floof - Caw to Whine
   - type: Singer
     proto: HarpySinger
   - type: UltraVision

@@ -58,6 +58,15 @@ namespace Content.Shared.Materials
         [DataField(required: true)]
         public double Price = 0;
 
+        /// <summary>
+        /// If true, this material will be able to give price arbitrage
+        /// when printed compared to the required materials.
+        /// Use this only for materials that can't be simply ordered in cargo
+        /// (for example ore) to prevent players from lathe reselling.
+        /// </summary>
+        [DataField]
+        public bool IgnoreArbitrage;
+
         // Far Horizons Edit
         /// <summary>
         /// The physical properties of this material.

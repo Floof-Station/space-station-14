@@ -70,14 +70,31 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
         ChatInput.FilterButton.Popup.OnChannelFilter += OnChannelFilter;
         //ChatInput.FilterButton.Popup.OnNewHighlights += OnNewHighlights; // DeltaV - Message highlighting
         _controller = UserInterfaceManager.GetUIController<ChatUIController>();
-        _controller.MessageAdded += OnMessageAdded;
-        _controller.HighlightsUpdated += OnHighlightsUpdated;
-        _controller.RegisterChat(this);
 
         // EE - Chat stacking
         _chatStackList = new List<ChatStackData>(_chatStackAmount);
         _cfg.OnValueChanged(EECVars.ChatStackLastLines, UpdateChatStack, true);
         // End EE - Chat stacking
+    }
+
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
+        _controller.MessageAdded += OnMessageAdded;
+        _controller.HighlightsUpdated += OnHighlightsUpdated;
+        _controller.RegisterChat(this);
+        OnHighlightsUpdated(_controller.Highlights);
+        Repopulate();
+        _controller.ClearUnfilteredUnreads(ChatInput.FilterButton.Popup.GetActive());
+    }
+
+    protected override void ExitedTree()
+    {
+        base.ExitedTree();
+        _controller.MessageAdded -= OnMessageAdded;
+        _controller.HighlightsUpdated -= OnHighlightsUpdated;
+        _controller.UnregisterChat(this);
+        Contents.Clear();
     }
 
     // Wayfarer - Multiline chatbox
@@ -143,6 +160,11 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
         if (msg is { Read: false, AudioPath: { } })
             _entManager.System<AudioSystem>().PlayGlobal(msg.AudioPath, Filter.Local(), false, AudioParams.Default.AddVolume(msg.AudioVolume));
 
+        ShowMessage(msg);
+    }
+
+    private void ShowMessage(ChatMessage msg)
+    {
         msg.Read = true;
 
         var color = msg.MessageColorOverride ?? msg.Channel.TextColor();
@@ -211,9 +233,10 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
     {
         Contents.Clear();
         _chatStackList = new List<ChatStackData>(_chatStackAmount); // EE - Chat stacking
-        foreach (var message in _controller.History)
+        foreach (var (_, msg) in _controller.History)
         {
-            OnMessageAdded(message.Item2);
+            if (ChatInput.FilterButton.Popup.IsActive(msg.Channel))
+                ShowMessage(msg);
         }
     }
 
@@ -233,6 +256,9 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
 
     private void OnChannelFilter(ChatChannel channel, bool active)
     {
+        if (!IsInsideTree)
+            return;
+
         Contents.Clear();
 
         foreach (var message in _controller.History)
@@ -593,7 +619,6 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
         base.Dispose(disposing);
 
         if (!disposing) return;
-        _controller.UnregisterChat(this);
         // ChatInput.Input.OnTextEntered -= OnTextEntered; - Wayfarer
         ChatInput.Input.OnKeyBindDown -= OnInputKeyBindDown;
         ChatInput.Input.OnTextChanged -= OnTextChanged;
