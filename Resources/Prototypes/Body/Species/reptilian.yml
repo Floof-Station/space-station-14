@@ -129,7 +129,7 @@
   - type: Speech
     speechSounds: Lizard
     speechVerb: Reptilian
-    allowedEmotes: ['Thump', 'Bellow']
+    allowedEmotes: ['Thump', 'Bellow', 'Weh', 'Hew'] # Floof - Weh, Hew
   - type: TypingIndicator
     proto: lizard
   - type: CreamPied
