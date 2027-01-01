@@ -124,6 +124,9 @@
     unlitIdleState: unlit
     unlitRunningState: unlit-building
     staticPacks:
+    # Begin DeltaV Additions
+    - CutterMachineStaticDen
+    # End DeltaV Additions
     - ToolsStatic
     - PartsStatic
     - AtmosStatic
@@ -139,6 +142,14 @@
     - PowerCellsStatic
     - ElectronicsStatic
     - HydroponicsStatic
+    # Floofstation section
+    - CollarsAutolatheFloofstation
+    # Floofstation section end
+    - ServiceBoardsStaticGoob # Goobstation - Radio Host boards
+    # Starlight Start
+    - CassetteTape
+    - TapeRecorder
+    # Starlight end
   - type: EmagLatheRecipes
     emagStaticPacks:
     - SecurityAmmoStatic
@@ -260,6 +271,7 @@
     - CargoBoardsStatic
     - MedicalBoardsStatic
     - EngineeringBoardsStatic
+    - DenBoardsStatic # DEN
     dynamicPacks:
     - EngineeringBoards
     - CargoBoards
@@ -269,6 +281,8 @@
     - CameraBoards
     - MechBoards
     - ShuttleBoards
+    - ServiceBoardsGoob # Goobstation - Radio Host boards
+    - ReactorCircuitboards # FH edit
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - SecurityBoards
@@ -396,6 +410,7 @@
     - SecurityPracticeStatic
     - SecurityAmmoStatic
     - SecurityWeaponsStatic
+    - MedicalStaticFloof # Floof
     dynamicPacks:
     - SalvageSecurityBoards
     - SalvageSecurityWeapons
@@ -481,6 +496,7 @@
     - MedicalClothingStatic
     - EmptyMedkitsStatic
     - SurgeryStatic
+    - MedicalStaticFloof # Floof
     dynamicPacks:
     - Chemistry
   - type: Machine
@@ -529,6 +545,15 @@
     - Scarves
     - Carpets
     - Bedsheets
+    # Floofstation section
+    - CollarsFloofstation
+    - ArmWarmersRecipePack
+    - ThighHighsRecipePack
+    - ThongsRecipePack
+    - DoubleBedsheets
+    # Floofstation section end
+    - DenClothingJob #DEN
+    - NFWallets # Frontier
   - type: EmagLatheRecipes
     emagStaticPacks:
     - ClothingCentComm

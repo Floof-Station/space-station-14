@@ -1,5 +1,6 @@
 - type: job
   id: Reporter
+  pay: 400 # Floof - bank
   name: job-name-reporter
   description: job-description-reporter
   playTimeTracker: JobReporter
@@ -10,11 +11,12 @@
   access:
   - Service
   - Maintenance
+  - Journalism # Starlight
 
 - type: startingGear
   id: ReporterGear
   equipment:
-    shoes: ClothingShoesColorWhite
+  #  shoes: ClothingShoesColorWhite # FLOOF
     id: ReporterPDA
     ears: ClothingHeadsetService
   #storage:
@@ -31,3 +33,10 @@
     outerClothing: ClothingOuterCoatTrench
     neck: ClothingNeckTieRed
     gloves: ClothingHandsGlovesFingerless
+  # Starlight Start
+  storage:
+    back:
+    - TapeRecorder
+    - CassetteTape
+    - CassetteTape
+  # Starlight End
