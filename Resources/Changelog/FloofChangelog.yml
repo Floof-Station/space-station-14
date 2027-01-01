@@ -1455,3 +1455,10 @@ Entries:
   id: 176
   time: '2027-01-01T20:34:10.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/522
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: Ported surgery tool sounds.
+  id: 177
+  time: '2027-01-01T21:48:16.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/523
