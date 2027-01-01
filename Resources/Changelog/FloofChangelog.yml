@@ -1446,3 +1446,12 @@ Entries:
   id: 175
   time: '2027-01-01T09:03:15.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/520
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: Surgery Visuals.
+    - type: Add
+      message: Remove and add organs, finally!
+  id: 176
+  time: '2027-01-01T20:34:10.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/522
