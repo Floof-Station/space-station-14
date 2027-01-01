@@ -1428,3 +1428,12 @@ Entries:
   id: 173
   time: '2026-12-28T09:20:30.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/511
+- author: Pachat-Kas
+  changes:
+    - type: Tweak
+      message: The emote wheel no longer shows unnecessary noises.
+    - type: Add
+      message: Lizards can now weh and hew.
+  id: 174
+  time: '2027-01-01T08:28:54.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/519
